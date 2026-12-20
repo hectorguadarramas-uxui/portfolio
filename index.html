@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Héctor Guadarrama · UX/UI Portfolio</title>
+<meta name="claude:search" content="A personal UX/UI design portfolio website with case studies, a design system showcase with color tokens and brand modes, interactive app prototypes, a design process section and contact details. Dark smoke-photo hero with yellow accents, like a designer's online book or case-study portfolio.">
+<style>
+@font-face{font-family:'Clash Display';src:url(fonts/ClashDisplay-Variable.woff2) format('woff2');font-weight:200 700;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/Satoshi-Variable.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--g:#1B1E23;--g2:#24282E;--y:#FFFFFF;--ink:#1F2430;--mut:#4B5563;--line:#E3E5E8;--soft:#F4F4F2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Satoshi,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Clash Display',Satoshi,sans-serif;font-weight:600;line-height:1.05;margin:0;letter-spacing:.005em}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.slot{display:flex;align-items:flex-end;justify-content:flex-start;background:#E9EAEC;color:#4B5563;font-size:13px;padding:12px 14px;border-radius:10px;width:100%}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#121418;color:#fff;border-bottom:1px solid #2C3036}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+nav b{font-family:'Clash Display';font-weight:600;font-size:20px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:#E5E7EB;font-size:16px;font-weight:500}
+nav ul a:hover,nav ul a:focus-visible{color:var(--y)}
+nav .cta{background:var(--y);color:#1F2430;border-radius:8px;font-weight:700}
+nav .cta:hover{color:#1F2430;background:#E5E7EB}
+</style>
+<nav aria-label="Main">
+<div class="wrap">
+<b>Héctor Guadarrama</b>
+<ul>
+<li><a href="#work">Work</a></li>
+<li><a href="#process">Process</a></li>
+<li><a href="#about">About</a></li>
+<li class="navcv"><a href="https://drive.google.com/drive/folders/1-dShQ1mZ090xZ_H1_jrsVJb8VYENw6SK?usp=drive_link" target="_blank" rel="noopener">Download CV</a></li>
+<li><a class="cta" href="#contact">Contact</a></li>
+</ul>
+</div>
+</nav>
+
+<style>
+.hero,footer{background:linear-gradient(90deg,rgba(10,12,16,.6),rgba(10,12,16,.35) 45%,rgba(10,12,16,0) 75%),linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),#121418 url(hero.jpg) center/cover no-repeat}
+.hero{color:#fff;padding:96px 0 104px;min-height:560px;display:flex;align-items:center}
+.hero .wrap{width:100%}
+.hero h1,.hero p,footer h2,footer p{text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.hero .wrap>div{max-width:720px}
+.hero .role{color:#D1D5DB;font-weight:700;font-size:16px;margin:0 0 18px}
+.hero h1{font-size:clamp(40px,5.4vw,64px)}
+.hero p.lead{color:#E5E7EB;font-size:19px;max-width:32em;margin:22px 0 30px}
+
+.hero.hv{overflow:hidden;position:relative;isolation:isolate;background:linear-gradient(90deg,rgba(10,12,16,.62),rgba(10,12,16,.38) 45%,rgba(10,12,16,.18) 75%),linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.34)),#121418 url(hero.jpg) center/cover no-repeat}
+/* option 2: devices */
+.hero.dev .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.hero.dev .wrap>div:first-child{max-width:560px}
+.hero.dev h1{font-size:clamp(38px,4.4vw,58px)}
+.hv-dev{position:relative}
+.dv-stage{position:relative;aspect-ratio:1.38;width:100%}
+.dv-brw{position:absolute;left:0;top:4%;width:86%;aspect-ratio:1100/722;background:#E5E7EB;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.dv-brw .bar{height:4.7%;min-height:18px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#ECECEE}
+.dv-brw .bar i{width:9px;height:9px;border-radius:50%;background:#FF5F57}.dv-brw .bar i:nth-child(2){background:#FEBC2E}.dv-brw .bar i:nth-child(3){background:#28C840}
+.dv-brw .bar span{flex:1;height:55%;margin-left:12px;background:#fff;border-radius:6px;font-size:11px;color:#6B7280;display:flex;align-items:center;padding-left:10px;overflow:hidden;white-space:nowrap}
+.dv-phone{position:absolute;right:0;bottom:0;width:27%;aspect-ratio:300/650;background:#0E0E10;border-radius:26px;padding:2.2%;box-shadow:0 0 0 2px #3A3A40,0 30px 70px rgba(0,0,0,.6)}
+.dv-scr{position:relative;width:100%;height:100%;overflow:hidden;border-radius:inherit}
+.dv-brw .dv-scr{height:95.3%;border-radius:0}
+.dv-phone .dv-scr{border-radius:20px}
+.dv-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .9s ease,transform 6s linear;transform:scale(1.02)}
+.dv-scr img.on{opacity:1;transform:scale(1)}
+.dv-cap{display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.dv-cap button.go small{color:#D1D5DB!important}
+.dv-cap button.go{font:inherit;font-weight:700;color:#fff;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;min-height:44px;text-align:left}
+.dv-cap button.go small{display:block;font-weight:500;color:#9CA3AF;font-size:14px}
+.dv-cap button.go b{transition:transform .3s}.dv-cap button.go:hover b{transform:translateX(4px)}
+.dv-dots{display:flex;gap:8px;margin-left:auto}
+.dv-dots button{width:34px;height:44px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.dv-dots button::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;border-radius:2px;background:rgba(255,255,255,.28);box-shadow:0 1px 6px rgba(0,0,0,.5);overflow:hidden}
+.dv-dots button.on::before{content:"";position:absolute;left:0;top:50%;height:3px;border-radius:2px;background:#fff;z-index:1;width:100%;animation:dvp var(--dvt,5s) linear}
+.hv-dev.paused .dv-dots button.on::before{animation-play-state:paused}
+@keyframes dvp{from{width:0}to{width:100%}}
+.dv-cap button:focus-visible,.dv-dots button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:900px){.hero.dev .wrap{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(prefers-reduced-motion:reduce){.dv-scr img{transition:none;transform:none}.dv-dots button.on::before{animation:none}}
+@media(max-width:700px){.navcv{display:none}}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:700;text-decoration:none}
+.btn.y{background:#fff;color:#1B1E23}.btn.y:hover{background:#E5E7EB}
+.btn.o{border:1px solid #8A9099;color:#fff}.btn.o:hover{border-color:var(--y);color:var(--y)}
+</style>
+<header class="hero hv dev" id="hero">
+<div class="wrap">
+<div>
+<p class="role">Senior UX/UI Designer · Mexico City · Open to remote work</p>
+<h1>Web products designed with users, built faster with AI.</h1>
+<p class="lead">I lead UX/UI from the first research session to the final handoff, pairing a user-centered process with AI tools like Claude and Figma AI. The result: clear experiences, consistent design systems and faster delivery.</p>
+<div class="btns"><a class="btn y" href="#work">Explore my work</a><a class="btn o" href="#contact">Let's talk</a></div>
+</div>
+<div class="hv-dev">
+<div class="dv-stage"><div class="dv-brw"><div class="bar"><i></i><i></i><i></i><span id="dv-url"></span></div><div class="dv-scr" id="dv-d"></div></div><div class="dv-phone"><div class="dv-scr" id="dv-m"></div></div></div>
+<div class="dv-cap"><button type="button" class="go" id="dv-go"></button><div class="dv-dots" id="dv-dots" role="group" aria-label="Choose a project"></div></div>
+</div>
+</div>
+</header>
+
+<style>
+.stats{background:#E8E9EB}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:30px;padding-bottom:30px}
+.stats b{display:block;font-family:'Clash Display';font-weight:600;font-size:clamp(36px,4.4vw,52px);line-height:1}
+.stats span{display:block;margin-top:6px;font-size:16px;font-weight:500;color:#374151}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="stats" aria-label="Highlights">
+<div class="wrap">
+<div><b>891</b><span>pages designed throughout my career</span></div>
+<div><b>9</b><span>websites and apps completed</span></div>
+<div><b>7 yrs</b><span>designing UX/UI for the web</span></div>
+<div><b>15+ yrs</b><span>of visual and digital design</span></div>
+</div>
+</section>
+
+<style>
+section.blk{padding:88px 0}
+.kicker{color:var(--mut);font-size:16px;font-weight:700;margin:0 0 12px}
+h2{font-size:clamp(32px,3.8vw,46px)}
+.case{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:44px}
+.case .slot{aspect-ratio:16/10}
+.shots{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.shots{display:grid;grid-template-columns:minmax(0,2.136fr) minmax(0,.738fr);gap:12px}
+.shot{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 10px 28px rgba(20,10,30,.14);object-fit:cover;object-position:top}
+.case h3{font-size:30px;margin-bottom:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px;padding:0;list-style:none}
+.meta li{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.case dl{margin:0;display:grid;gap:16px}
+.case dt{font-weight:700;font-size:16px}
+.case dd{margin:2px 0 0;color:#374151}
+.result{background:var(--g);color:#fff;border-radius:12px;padding:18px 20px;margin-top:22px}
+.result b{color:var(--y)}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration-color:#1F2430;text-decoration-thickness:2px;text-underline-offset:4px}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="blk" id="work">
+<div class="wrap">
+<p class="kicker">Featured case study · Virtual Latinos · Launched 2025</p>
+<h2>Two audiences, one brand: redesigning Virtual Latinos' client and talent websites</h2>
+<div class="case">
+<div>
+<img class="shot" src="vl/client.webp" alt="Virtual Latinos client website home page: Build a team you can trust" width="1440" height="856">
+<div class="shots"><img class="shot" src="vl/va.webp" alt="Virtual Assistant website home page: Let's build your future" loading="lazy"><img class="shot" src="vl/client-m.webp" alt="Client website home page on mobile" loading="lazy"></div>
+</div>
+<div>
+<h3>Client site + VA talent site</h3>
+<ul class="meta"><li>90-page client site</li><li>28-page VA site</li><li>Senior UX/UI Designer</li><li>Figma</li></ul>
+<dl>
+<div><dt>The challenge</dt><dd>Virtual Latinos connects companies with remote Latin American talent. Each site had to speak directly to its audience, companies ready to hire and professionals ready to apply, while still feeling like one trusted brand.</dd></div>
+<div><dt>What I did</dt><dd>I led the full process for both sites: research, information architecture, user flows, wireframes, high-fidelity UI and developer handoff. Usability tests and UX writing kept every decision grounded in what users actually need.</dd></div>
+</dl>
+<div class="result"><b>Result:</b> active client contracts grew 35.83% after launch, from 1,658 to 2,252.</div>
+<div class="links"><a href="https://www.virtuallatinos.com">Visit the client site</a><a href="https://join.virtuallatinos.com">Visit the VA site</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<style>
+.ds{background:var(--soft)}
+.ds .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start;margin-top:44px}
+.ds dl{margin:0;display:grid;gap:16px}
+.ds dt{font-weight:700;font-size:16px}
+.ds dd{margin:2px 0 0;color:#374151}
+.modes{display:flex;gap:4px;background:#E3E4E6;border-radius:999px;padding:4px;width:max-content;margin-bottom:14px}
+.modes button{font:inherit;font-weight:700;font-size:15px;min-height:40px;padding:0 20px;border-radius:999px;border:0;background:none;color:#374151;cursor:pointer}
+.modes button[aria-pressed=true]{background:#1B1E23;color:#fff}
+.modes button:focus-visible,.sw button:focus-visible{outline:3px solid #1F2430;outline-offset:2px}
+.mshot{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(20,10,30,.18);aspect-ratio:1440/800;background:#60064c}
+.mshot img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s}
+.mshot img.off{opacity:0}
+.cap{font-size:14px;color:var(--mut);margin:10px 0 0}
+.dstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:56px 0 0;background:#D9DADC;border-radius:12px;overflow:hidden}
+.dstats div{background:#fff;padding:20px}
+.dstats b{display:block;font-family:'Clash Display';font-weight:600;font-size:40px;line-height:1}
+.dstats span{font-size:15px;color:#374151}
+.ds h3{font-size:24px;margin:64px 0 6px}
+.ds h3+p{margin:0 0 20px;color:#374151;max-width:44em}
+.sw{display:grid;gap:6px}
+.sw .row{display:grid;grid-template-columns:72px repeat(10,minmax(0,1fr));gap:6px;align-items:center}
+.sw .row>span{font-size:14px;font-weight:700}
+.sw button{height:44px;border:0;border-radius:6px;cursor:pointer;font:inherit;font-size:11px;font-weight:700;padding:0;color:transparent;overflow:hidden;white-space:nowrap}
+.sw button:hover,.sw button.cp{color:inherit}
+.sw .hd span{font-size:12px;color:var(--mut);text-align:center;font-weight:500}
+#cpy{font-size:14px;color:var(--mut);min-height:22px;margin:8px 0 0}
+.ty{background:#fff;border-radius:12px;padding:8px 28px;font-family:Roboto,sans-serif;color:#202020}
+.ty div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid #E9E2EB}
+.ty div:last-child{border:0}
+.ty small{font-family:Satoshi,sans-serif;font-size:13px;color:var(--mut);line-height:1.4}
+.comp{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:20px}
+.comp figure{margin:0;background:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:center}
+.comp figure img{width:100%;height:auto}
+.comp .cards{display:flex;gap:16px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.comp .cards img{width:auto;height:240px;max-width:100%}
+.comp figcaption{font-size:14px;color:var(--mut);margin-top:12px}
+@media(max-width:860px){.ds .intro,.comp{grid-template-columns:minmax(0,1fr)}.dstats{grid-template-columns:repeat(2,minmax(0,1fr))}.ty div{grid-template-columns:minmax(0,1fr);gap:4px}.sw .row{grid-template-columns:46px repeat(10,minmax(0,1fr));gap:2px}.sw .row>span{font-size:12px}.sw .hd span{font-size:10px}.sw button{height:30px;border-radius:4px}.modes button{padding:0 14px}}
+</style>
+<section class="blk ds" id="design-system">
+<div class="wrap">
+<p class="kicker">Case study · Design systems + AI · October 2026</p>
+<h2>A complete design system, built with Claude and Figma AI</h2>
+<div class="intro">
+<dl>
+<div><dt>The challenge</dt><dd>Three sites, Client, VA and VL Academy, had to feel like one brand while speaking to very different audiences, on desktop and mobile.</dd></div>
+<div><dt>What I did</dt><dd>I rebuilt the foundations as tokens (8 color scales, Roboto type styles, a 12-column grid and a spacing scale from 4 to 120) and designed every component a landing page needs: buttons, cards, forms, navigation, tabs and full sections like heroes, testimonials and CTA banners. Claude and Figma AI helped me document and scale it faster.</dd></div>
+<div><dt>Why it matters</dt><dd>Everything is bound to tokens, so one change updates every site. A single mode switch turns a Client page into a VA page: the brand moves from plum to purple while everything else stays the same. Accessibility is built in, from contrast rules to a focus state on every button.</dd></div>
+</dl>
+<div>
+<div class="modes" role="group" aria-label="Brand mode"><button type="button" aria-pressed="true" data-mode="client">Client mode</button><button type="button" aria-pressed="false" data-mode="va">VA mode</button></div>
+<div class="mshot"><img src="ds/hero-client.webp" alt="Hero component in Client mode: Build a team you can trust" id="m-client"><img src="ds/hero-va.webp" alt="The same hero component in VA mode: Let's build your future" id="m-va" class="off"></div>
+<p class="cap">The same Hero component, switched between brand modes. Try it.</p>
+</div>
+</div>
+<div class="dstats">
+<div><b>3</b><span>sites from one system</span></div>
+<div><b>2</b><span>brand modes, Client and VA</span></div>
+<div><b>8</b><span>color scales, 50 to 900</span></div>
+<div><b>14</b><span>pages of foundations and components</span></div>
+</div>
+<h3>Color tokens</h3>
+<p>Every color lives as a variable and a style. Click any swatch to copy its hex value.</p>
+<div class="sw" id="swatches"></div>
+<p id="cpy" aria-live="polite"></p>
+<h3>Typography</h3>
+<p>Roboto with clear roles: tighter line height for headings, roomier for body text.</p>
+<div class="ty">
+<div><small>H1 · 55/64 · SemiBold</small><span style="font-size:55px;line-height:64px;font-weight:600;letter-spacing:-.5px">Build a team</span></div>
+<div><small>H2 · 36/44 · Bold</small><span style="font-size:36px;line-height:44px;font-weight:700;letter-spacing:-.25px">Hire top Latin talent</span></div>
+<div><small>H3 · 22/28 · Bold</small><span style="font-size:22px;line-height:28px;font-weight:700">How it works</span></div>
+<div><small>Body · 17/26 · Light</small><span style="font-size:17px;line-height:26px;font-weight:300">Hire, onboard and manage virtual professionals effortlessly.</span></div>
+<div><small>Caption · 12/18 · Regular</small><span style="font-size:12px;line-height:18px">Our awards and recognitions</span></div>
+</div>
+<h3>Components</h3>
+<p>Buttons in Primary, Secondary and Tertiary with every state, in Desktop, Mobile and Compact sizes, plus cards built for real content.</p>
+<div class="comp">
+<figure><img src="ds/buttons.webp" alt="Button component: Primary, Secondary and Tertiary in default, hover, pressed, focus and disabled states, in three sizes" loading="lazy"><figcaption>Buttons: 3 types × 5 states × 3 sizes</figcaption></figure>
+<figure><div class="cards"><img src="ds/va-card.webp" alt="VA card component" loading="lazy"><img src="ds/price-card.webp" alt="Price card component" loading="lazy"></div><figcaption>VA card and Price card</figcaption></figure>
+</div>
+</div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:44px}
+.card .slot{aspect-ratio:4/3}
+.card h3{font-size:26px;margin:18px 0 4px}
+.card h3 img{display:block;height:44px;width:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;background:none;border-radius:0;margin:26px 0 12px}
+.card h3 img.sm{height:36px}
+.card .k time{font-weight:700;color:#1F2430}
+.links .lock{font-size:14px;color:#6B717B}
+.card .k{color:var(--mut);font-size:15px;font-weight:500;margin:0 0 8px}
+.card p{margin:0;color:#374151}
+.card .meta{margin:14px 0 4px}
+.note{font-size:15px;color:var(--mut);margin-top:28px}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#6B45D8}
+.cv{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#d9d9d9}.cv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.card .cv .cvl{position:absolute;left:50%;bottom:7.4%;transform:translateX(-50%);width:63%;height:auto;aspect-ratio:auto;border-radius:0;background:none;mix-blend-mode:overlay;pointer-events:none}
+.card .links button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:#1B1E23;color:#fff;cursor:pointer}
+.card .links button:hover{background:#3A3F47}
+.flt-bar{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 8px}
+.flt-bar button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #D1D5DB;background:#fff;color:#1F2430;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.flt-bar button span{font-weight:500;color:#6B7280;margin-left:2px}
+.flt-bar button:hover{border-color:#1F2430}
+.flt-bar button[aria-pressed=true]{background:#1F2430;color:#fff;border-color:#1F2430}
+.flt-bar button[aria-pressed=true] span{color:#D1D5DB}
+.flt-bar button:focus-visible{outline:3px solid #1F2430;outline-offset:2px}
+.card.hide{display:none}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+.cvw{display:block;position:relative;width:100%;padding:0;border:0;background:none;border-radius:10px;overflow:hidden;cursor:pointer;font:inherit}
+div.cvw{cursor:default}
+.cvw img{transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .4s}
+.cvh{position:absolute;left:16px;bottom:16px;display:inline-flex;gap:8px;align-items:center;background:#fff;color:#1F2430;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(10px);transition:opacity .25s,transform .3s}
+.cvh b{transition:transform .3s}
+.card{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.card:hover .cvw img,.cvw:focus-visible img{transform:scale(1.045)}
+.card:hover .cvh,.cvw:focus-visible .cvh{opacity:1;transform:none}
+.card:hover .cvh b{transform:translateX(4px)}
+.cvw:focus-visible{outline:3px solid #1F2430;outline-offset:3px}
+.card .links a{transition:text-underline-offset .2s}
+.card .links a:hover{text-underline-offset:7px}
+@media(hover:none){.cvh{opacity:1;transform:none}}
+.card .links button:focus-visible,.pt button:focus-visible{outline:3px solid #1F2430;outline-offset:2px}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="blk" id="products">
+<div class="wrap">
+<p class="kicker">Product design</p>
+<h2>Apps and websites, from first insight to final UI</h2>
+<div class="flt-bar" role="group" aria-label="Filter projects"><button type="button" data-flt="all" aria-pressed="true">All <span></span></button><button type="button" data-flt="app" aria-pressed="false">Apps <span></span></button><button type="button" data-flt="web" aria-pressed="false">Websites <span></span></button></div>
+<div class="grid" id="cards"></div>
+</div>
+</section>
+
+<style>
+.proc{background:var(--g);color:#fff}
+.proc .kicker{color:#C9CDD3}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:44px}
+.steps div{position:relative;background:var(--g2);padding:24px 20px;border-top:3px solid #4B5563;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s,box-shadow .35s;outline:none}
+.steps .n{display:block;font-family:'Clash Display',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;color:#6B7280;margin-bottom:14px;transition:color .3s,transform .35s}
+.steps div.done{border-top-color:#fff}
+.steps div.done .n{color:#fff}
+.steps div:hover,.steps div:focus-visible{transform:translateY(-8px);background:#2F343C;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.steps div:hover .n,.steps div:focus-visible .n{transform:scale(1.25);transform-origin:left center}
+.steps div:hover small,.steps div:focus-visible small{color:#fff}
+.steps div:focus-visible{box-shadow:0 0 0 3px #fff,0 18px 40px rgba(0,0,0,.35)}
+.steps small{transition:color .3s}
+@media(prefers-reduced-motion:reduce){.steps div,.card,.cvw img,.cvh{transition:none}.steps div:hover,.steps div:focus-visible{transform:none}.card:hover .cvw img{transform:none}}
+.steps h3{font-size:22px;margin-bottom:8px}
+.steps p{margin:0;color:#D1D5DB;font-size:16px}
+.steps small{display:block;margin-top:12px;color:#D1D5DB;font-size:14px;font-weight:700}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="blk proc" id="process">
+<div class="wrap">
+<p class="kicker">How I work</p>
+<h2>A user-centered process, powered by AI</h2>
+<div class="steps" id="steps"></div>
+</div>
+</section>
+
+<style>
+.soon{padding:56px 0;border-bottom:1px solid var(--line)}
+.soon .wrap{display:flex;gap:24px 48px;flex-wrap:wrap;align-items:baseline}
+.soon h2{font-size:30px}
+.soon ul{display:flex;gap:12px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.soon li{border:1px dashed #9CA3AF;border-radius:10px;padding:10px 16px}
+.soon li b{display:block}
+.soon li span{font-size:15px;color:var(--mut)}
+</style>
+<section class="soon">
+<div class="wrap">
+<h2>On the way</h2>
+<ul>
+<li><b>Virtual Latinos 2027</b><span>Client and VA sites rebuilt on the new design system</span></li>
+</ul>
+</div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px}
+.about p{max-width:36em}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:42px;align-self:start}
+.cols .certs li{line-height:1.4;margin-bottom:8px}
+.cols h3{font-size:19px;margin-bottom:8px}
+.cols ul{margin:0;padding:0;list-style:none;color:#374151;font-size:16px;line-height:1.8}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}.cols{margin-top:0}}
+</style>
+<section class="blk about" id="about">
+<div class="wrap">
+<div>
+<p class="kicker">About</p>
+<h2>Graphic designer by training, UX/UI designer by choice</h2>
+<p>I'm Héctor, a Senior UX/UI Designer based in Mexico City. I started as a graphic designer for consumer and pharmaceutical brands and moved fully into UX/UI in 2019. That visual foundation is still part of everything I design.</p>
+<p>Today I design web products end to end for remote, cross-functional teams. AI is part of my everyday craft: Claude, Claude Design and Figma AI help me research, prototype and document faster, so more of my time goes to the decisions that matter most for users and the business.</p>
+</div>
+<div class="cols">
+<div><h3>Certifications</h3><ul class="certs"><li>Google UX Design Professional Certificate</li><li>Scrum Foundation Professional Certificate (SFPC)</li><li>UX Research at Scale</li><li>Intermediate to Advanced: Professional Figma UI / UX Design</li><li>Claude Design, Figma AI, AI&#8209;assisted Design Systems</li></ul></div>
+<div><h3>Skills</h3><ul><li>User Research</li><li>Usability Testing</li><li>Information Architecture</li><li>User Flows &amp; Wireframing</li><li>Prototyping</li><li>UI &amp; Responsive Web Design</li><li>Design Systems &amp; Tokens</li><li>UX Writing</li><li>Developer Handoff</li><li>Agile / Scrum</li></ul>
+<h3 style="margin-top:20px">Tools</h3><ul><li>Figma · Figma AI</li><li>Claude · Claude Design</li><li>ChatGPT · Midjourney</li><li>Adobe Photoshop</li><li>Adobe Illustrator</li></ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+footer{color:#fff;padding:80px 0 40px}
+footer h2{max-width:15em}
+footer .row{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 52px}
+footer small{color:#C9CDD3}
+</style>
+<footer id="contact">
+<div class="wrap">
+<p class="kicker" style="color:#D1D5DB">Contact</p>
+<h2>Have a product that needs a Senior UX/UI Designer? Let's talk.</h2>
+<p style="color:#E5E7EB;margin-top:18px">I'm open to remote roles and new collaborations.<br>hectorguadarramas@gmail.com · +52 56 3636 3060</p>
+<div class="row">
+<a class="btn y" href="mailto:hectorguadarramas@gmail.com">Send me an email</a>
+<a class="btn o" href="https://www.linkedin.com/in/hectorgs87/">LinkedIn</a>
+<a class="btn o" href="https://www.behance.net/hectorgs">Behance</a>
+<a class="btn o" href="https://drive.google.com/drive/folders/1-dShQ1mZ090xZ_H1_jrsVJb8VYENw6SK?usp=drive_link" target="_blank" rel="noopener">Download CV</a>
+</div>
+<small>© 2026 Héctor Enrique Guadarrama Sánchez</small>
+</div>
+</footer>
+
+<style>
+#proto{border:0;padding:0;max-width:min(1280px,96vw);width:100%;max-height:96vh;border-radius:16px;background:#121418;color:#fff}
+#proto::backdrop{background:rgba(8,9,12,.8)}
+.pt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;padding:28px;align-items:start}
+.pt.web{grid-template-columns:230px minmax(0,1fr);gap:24px}
+.pt h3{font-size:26px;padding-right:48px}
+.pt p{color:#D1D5DB;font-size:15px;margin:8px 0 20px}
+.pt ol{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:2px}
+.pt li{display:flex;gap:10px;align-items:center;font-size:15px;color:#9CA3AF;padding:6px 0}
+.pt li::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid #4B5563;flex:none}
+.pt li.done{color:#D1D5DB}.pt li.done::before{background:#4B5563}
+.pt li.on{color:#fff;font-weight:700}.pt li.on::before{background:var(--y);border-color:var(--y)}
+.pt li button{font:inherit;color:inherit;background:none;border:0;padding:4px 0;cursor:pointer;text-align:left}
+.pt li button:hover{color:var(--y)}
+.pbtn{display:flex;gap:10px;flex-wrap:wrap}
+.pt .pbtn button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #6B717B;background:none;color:#fff;cursor:pointer}
+.pt .pbtn button:hover{border-color:var(--y);color:var(--y)}
+.pt .pbtn button[aria-pressed=true]{background:var(--y);color:#1F2430;border-color:var(--y)}
+.pt button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.phone{position:relative;width:min(360px,calc(84vh*375/812),80vw);aspect-ratio:375/812;border-radius:38px;overflow:hidden;background:#000;box-shadow:0 0 0 10px #2A2E34,0 30px 70px rgba(0,0,0,.5);margin:10px}
+.phone>img,.pg>img{position:absolute;inset:0;width:100%;height:100%}
+.scr{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}
+.brw{border-radius:12px;overflow:hidden;background:#E8EAED;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.brw .bar{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px}
+.brw .bar i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.brw .bar i+i{background:#FFBD2E}.brw .bar i+i+i{background:#28C940}
+.brw .url{flex:1;margin-left:10px;background:#fff;border-radius:999px;color:#374151;font-size:13px;padding:4px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp{position:relative;height:min(74vh,720px);overflow-y:auto;background:#111}
+.pg{position:relative;width:100%}
+.hs{position:absolute;border:0;background:transparent;padding:0;cursor:pointer;border-radius:8px}
+.show .hs{background:rgba(255,255,255,.3);box-shadow:0 0 0 2px #111,0 0 0 4px #fff}
+.dim{position:absolute;inset:0;background:rgba(10,8,30,.55);display:flex;align-items:center;justify-content:center;z-index:2}
+.dim>div{position:relative;width:100%}
+.dim.side{justify-content:flex-start;align-items:flex-start;background:rgba(0,0,0,.6)}
+.dim.side.r{justify-content:flex-end}
+.dim img{display:block;width:100%}
+
+.vp.site{container-type:inline-size;scroll-behavior:smooth;--u:calc(100cqw/1440)}
+.vp.site.m{--u:calc(100cqw/360);position:absolute;inset:0;height:auto;scrollbar-width:none}
+.vp.site.m::-webkit-scrollbar{display:none}
+.jhero{position:absolute;overflow:hidden;background:#d9d9d9}.jhero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.jhero .jbl{position:absolute;left:50%;transform:translateX(-50%);height:auto;pointer-events:none;mix-blend-mode:overlay}
+.vp.site.m .opt,.vp.site.m .flt{font-size:calc(var(--u)*13)}.vp.site.m .chip{font-size:calc(var(--u)*12)}.vp.site.m .jmsg{font-size:calc(var(--u)*13)}
+.phone.jm{width:min(360px,80vw,calc((96vh - 120px)*360/760));aspect-ratio:360/760;margin:10px auto;background:#EFEFEF}
+.jmenu{position:absolute;inset:0;z-index:6;overflow-y:auto;background:#151515;scrollbar-width:none;animation:jfade .18s ease-out}
+.jmenu .pg{aspect-ratio:360/758}
+@keyframes jfade{from{opacity:0}to{opacity:1}}
+.devs{display:inline-flex;border:1px solid #6B717B;border-radius:8px;overflow:hidden;margin:0 0 16px}
+.pt .devs button{font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:0 12px;white-space:nowrap;border:0;background:none;color:#D1D5DB;cursor:pointer}
+.pt .devs button[aria-pressed=true]{background:#fff;color:#1F2430}
+.pt .devs button:focus-visible{outline:3px solid var(--y);outline-offset:-3px}
+#pt-stage.jmob{display:flex;justify-content:center}
+.hdr{position:sticky;top:0;z-index:3;height:calc(var(--u)*100);margin-bottom:calc(var(--u)*-100);background-size:100% auto;background-position:top;background-repeat:no-repeat;transition:box-shadow .2s}
+.vp.scrolled .hdr{box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.hdr .hs{z-index:1}
+.opt,.chip,.flt{position:absolute;border:0;padding:0;cursor:pointer;border-radius:999px;background:transparent;font:600 calc(var(--u)*15) Poppins,sans-serif;color:transparent}
+.opt:hover,.chip:hover{background:rgba(128,14,120,.08)}
+.opt.on,.chip.on,.flt.on{background:linear-gradient(180deg,#8E0F86,#5E0A57);color:#fff}
+.flt.off{background:#F1F1F1;color:#333;box-shadow:0 2px 4px rgba(0,0,0,.18);font-size:calc(var(--u)*13)}
+.flt.on{font-size:calc(var(--u)*13)}
+.chip{font-size:calc(var(--u)*13)}
+.opt:focus-visible,.chip:focus-visible,.flt:focus-visible,.jf:focus-visible{outline:3px solid #8E0F86;outline-offset:2px}
+.jf{position:absolute;border:0;background:#EFEFEF;padding:0;font:300 calc(var(--u)*16) Roboto,sans-serif;color:#222;resize:none}
+.jf::placeholder{color:#9b9b9b}
+.jf:focus{outline:none;box-shadow:0 2px 0 #8E0F86}
+.jerr{position:absolute;font:400 calc(var(--u)*13) Roboto,sans-serif;color:#B00020}
+.pt .jmsg{margin:0;position:absolute;left:0;right:0;text-align:center;font:400 calc(var(--u)*15) Roboto,sans-serif;color:#B00020}
+.score{position:absolute;font:300 calc(var(--u)*96)/1 Roboto,sans-serif;color:#333;text-align:right;letter-spacing:-.01em}
+.veil{position:absolute;background:rgba(239,239,239,.78);pointer-events:none;transition:opacity .2s}
+.toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#1B1E23;color:#fff;font-size:14px;padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:5;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#2A2E34;color:#fff;font-size:22px;cursor:pointer;z-index:3}
+.x:hover{background:var(--y);color:#1F2430}
+@media(max-width:760px){.pt,.pt.web{grid-template-columns:minmax(0,1fr);justify-items:center;gap:16px;padding:20px 16px}.pt>div:first-child{width:100%}.pt ol,.pt p{display:none}.pt h3{font-size:22px;margin-bottom:12px}.phone{width:min(80vw,calc((100dvh - 190px)*375/812));border-radius:30px}.brw{width:100%}.pt.web #pt-stage{width:100%}.vp{height:calc(100dvh - 230px)}}
+</style>
+<dialog id="proto" aria-labelledby="pt-title">
+<button class="x" type="button" id="pt-close" aria-label="Close prototype">×</button>
+<div class="pt" id="pt-wrap">
+<div>
+<h3 id="pt-title"></h3>
+<p id="pt-desc"></p>
+<div class="devs" id="pt-devs" role="group" aria-label="Version" hidden></div>
+<ol id="pt-steps"></ol>
+<div class="pbtn"><button type="button" id="pt-restart">Restart</button><button type="button" id="pt-hints" aria-pressed="false">Show hotspots</button></div>
+</div>
+<div id="pt-stage" aria-live="polite"></div>
+</div>
+</dialog>
+<script>
+{
+const P=[
+{t:'Virtual Latinos Academy',f:'web internal',dt:'Launched August 2026',logo:'logos/vla.webp',k:'Learning platform · internal project',img:'vla/cover.webp',alt:'VL Academy home page on desktop and My Learning on mobile',proto:'vla',d:'The learning platform for Virtual Latinos VAs: five specialty schools, courses with progress tracking, VLA Points, badges and a leaderboard. Internal project: the live Academy requires Virtual Latinos credentials, so the prototype shows the designed screens, not the course lessons.',m:['Web','Responsive','Internal · login required']},
+{t:'Jaime Nacach',f:'web',dt:'June 2026',logo:'logos/jn.webp',sm:1,k:'Personal brand website',img:'jn/cover.webp',alt:'Jaime Nacach website: home page on desktop and the diagnostic on mobile',proto:'jn',d:'The personal brand site of Virtual Latinos CEO Jaime Nacach: his story, a media center and a 15-statement business diagnostic that scores how ready a team is to grow remotely. Try it, your score is calculated live.',m:['Web','Diagnostic tool','Figma'],u:'https://jaimenacach.com/',ul:'Visit jaimenacach.com'},
+{t:'Wash4u®',f:'app',dt:'December 2022',logo:'logos/w4u.webp',k:'Laundry services app',img:'w4u/cover.webp',alt:'Wash4u app screens: home, service selection and cart',proto:'w4u',d:'Laundry day, simplified. An on-demand laundry app, taken from user flows mapped in Miro to a clean, friendly interface.',m:['Product design','App','Figma · Miro'],u:'https://www.behance.net/gallery/158456303/Wash4u-Laundry-services-app'},
+{t:'BlackBox™',f:'app web',dt:'July 2022',logo:'logos/bb.webp',k:'Personal safety app + responsive website',img:'bb/cover.webp',alt:'BlackBox desktop website home and the app’s active box screen',proto:'bb',d:'A discreet safety companion for women at risk. The app securely keeps key data like location, calls and audio and, in an emergency, alerts trusted friends and family, who open the shared BlackBox on the website. Prototypes for the app, the desktop site and the mobile site.',m:['App','Responsive website','Personal safety'],u:'https://www.behance.net/gallery/148110765/BlackBox-App-Responsive-website'},
+{t:'Imagica.pet',f:'web',dt:'June 2022',logo:'logos/img.webp',sm:1,k:'Responsive website',img:'img/cover.webp',alt:'Imagica.pet website on desktop and mobile: home page',proto:'img',d:'A warm, playful home for pet lovers, with a blog, adoption stories and a section for kids. Designed to feel great on any screen and tested with users before development.',m:['Web','Responsive','Figma'],u:'https://www.behance.net/gallery/173010037/ImagicaPet-Responsive-Website'},
+{t:'LEO Pharma Academy',f:'web internal',dt:'April 2022',logo:'logos/leo.webp',k:'E-learning platform for dermatologists · internal project',img:'leo/cover.webp',alt:'LEO Pharma Academy home page on desktop and a psoriasis lesson on mobile',proto:'leo',d:'A continuing-education portal for dermatologists and healthcare professionals: therapeutic areas, video lessons, online exams, webinars, an interactive game room and certificates. Internal project: the live portal requires LEO Pharma credentials, so the prototype shows the designed screens.',m:['Web','Responsive','Internal · login required'],u:'https://www.behance.net/gallery/145091883/LEO-Pharma-Academy-Responsive-Website'},
+{t:'VetMe',f:'app',dt:'February 2022',logo:'logos/vet.webp',k:'Veterinary services app · Google UX Design Certificate capstone',img:'vet/cover.webp',alt:'VetMe app screens: home, vet profile and booking confirmation',proto:'vet',d:'Vet care that comes to you. An app concept that makes finding, booking and paying for a home vet visit simple and stress-free, from the first search to the confirmed appointment.',m:['App','UX research','Figma'],u:'https://www.behance.net/gallery/143365911/Veterinarian-Services-App-UX-Certification-Project'},
+];
+document.getElementById('cards').innerHTML=P.map(p=>`<article class="card rv" data-f="${p.f||''}">${p.vid?`<div class="cv"><video src="${p.vid}" poster="${p.poster}" muted loop playsinline preload="none" aria-label="${p.alt}"></video><img class="cvl" src="jn/beyond.svg" alt=""></div>`:p.img?(p.proto?`<button type="button" class="cvw" data-proto="${p.proto}" aria-label="Open the ${p.t} prototype"><img src="${p.img}" alt="${p.alt}" loading="lazy"><span class="cvh" aria-hidden="true">Try the prototype <b>→</b></span></button>`:`<div class="cvw"><img src="${p.img}" alt="${p.alt}" loading="lazy"></div>`):`<div class="slot">${p.t}: cover image</div>`}<h3>${p.logo?`<img src="${p.logo}" alt="${p.t}"${p.sm?' class="sm"':''}>`:p.t}</h3><p class="k">${p.dt?`<time>${p.dt}</time> · `:''}${p.k}</p><p>${p.d}</p><ul class="meta">${p.m.map(x=>`<li>${x}</li>`).join('')}</ul><div class="links">${p.u?`<a href="${p.u}">${p.ul||'See the project on Behance'}</a>`:'<span class="lock">Internal platform · login required</span>'}</div></article>`).join('');
+const S=[
+['Research','Interviews, surveys, heat maps and analytics to understand people and the business.','AI: faster synthesis of findings'],
+['Define','Information architecture, user flows and shared goals with stakeholders.','AI: flow and content drafts'],
+['Prototype','From wireframes to interactive prototypes in Figma.','AI: Figma AI and Claude Design'],
+['Test','Usability tests that validate ideas before development starts.','AI: test scripts and notes'],
+['Systematize','Design systems and a clean handoff, so every release ships consistent.','AI: tokens and documentation']
+];
+/*steps*/{const st=document.getElementById('steps');st.innerHTML=S.map((s,i)=>`<div tabindex="0" data-i="${i}"><span class="n" aria-hidden="true">0${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p><small>${s[2]}</small></div>`).join('');
+const set=i=>{st.dataset.on=i;st.querySelectorAll('div').forEach((d,j)=>d.classList.toggle('done',i!==''&&j<=+i))};
+st.querySelectorAll('div').forEach(d=>{d.addEventListener('mouseenter',()=>set(d.dataset.i));d.addEventListener('focus',()=>set(d.dataset.i))});
+st.addEventListener('mouseleave',()=>set(''));st.addEventListener('focusout',e=>{if(!st.contains(e.relatedTarget))set('')})}
+
+const B=[8,132,36,32,'@back','Back'],N=[20,735,44,44,'@home','Home'];
+const NAV=[[238,40,190,40,'home','Imagica.pet home'],[565,45,65,30,'home','Home'],[660,45,55,30,'blog','Blog'],[742,45,92,30,'kids','Zona Kids'],[865,45,85,30,'contacto','Contacto'],[985,42,138,34,'login','Sign in'],[1150,38,58,42,'@lang','Switch language']];
+const TABS=[[240,690,170,40,'blog','All about dogs and cats'],[450,690,150,40,'b2','Helpful information'],[602,690,180,40,'b3','Defenders in action'],[240,745,170,40,'b4','Star protectors'],[455,745,150,40,'b5','Mixed-breed stories'],[668,745,135,40,'b6','News and events']];
+const BK=[235,645,50,60,'blog','Back to blog'],MENU=[890,70,190,90,'kids','Kids zone menu'];
+const BAR=[[6,58,40,40,'inuse','Back to your BlackBox'],[55,52,50,52,'location','Location'],[125,52,50,52,'camera','Camera'],[195,52,50,52,'audio','Audio'],[265,52,50,52,'learn','Learn more'],[22,102,52,48,'chat','Chats'],[92,102,52,48,'calls','Calls'],[162,102,52,48,'account','Account'],[232,102,52,48,'support','Support'],[302,102,52,48,'shared','Shared BlackBox']];
+const BBX='@toast:Opens the organization’s website',BBS='@toast:Opens the app store',BBMO='@toast:This screen was designed for the mobile site. Switch to Mobile to see it.';
+const BBD=f=>[[240,40,210,60,'home','BlackBox home'],[485,50,145,40,'cam','Shared Box'],[655,50,115,40,BBMO,'Support'],[945,50,100,40,BBMO,'Log in'],[1074,53,137,40,BBMO,'Sign up'],[240,f+25,250,70,'home','BlackBox home'],[615,f+58,85,36,BBMO,'Sign up'],[740,f+58,75,36,BBMO,'Log in'],[845,f+58,120,36,'cam','Shared Box'],[995,f+58,95,36,BBMO,'Account'],[1115,f+58,95,36,BBMO,'Support']];
+const BBT=[[621,293,60,60,'loc','Location'],[707,293,60,60,'cam','Photos'],[793,293,60,60,'aud','Audios'],[879,293,60,60,'chat','Chats'],[961,293,60,60,'calls','Calls'],[1074,308,126,40,'@toast:Switches to another shared BlackBox','Switch it']];
+const BBM=f=>[[55,50,140,40,'home','BlackBox home'],[326,52,40,40,'@acct','Account'],[10,f+12,150,40,'home','BlackBox home'],...['Sign up','Log in','Shared Box','Account','Support'].map((t,i)=>[192,f+30+i*22,110,22,['create','login','sblist','@acct','support'][i],t])];
+const BBMT=[[21,244,47,47,'loc','Location'],[91,244,47,47,'cam','Camera'],[161,244,47,47,'aud','Audios'],[231,244,47,47,'chat','Chats'],[298,244,47,47,'calls','Calls'],[283,188,74,32,'sblist','Switch it']];
+let BBIN=false;
+const LH=[[240,35,175,70,'home','LEO Pharma Academy home'],[530,40,175,40,'areas','Áreas Terapéuticas'],[730,40,145,40,'como','¿Cómo funciona?'],[898,40,160,40,'contacto','Contacto y Soporte'],[1090,40,110,40,'cuenta','Mi Cuenta']];
+const LT=[[240,315,300,30,'pso','Detectemos la Psoriasis'],[240,373,300,30,'pso_diag','Diagnóstico de primer contacto'],[240,421,300,30,'pso_trat','Tratamientos de primer contacto']];
+const LB=[[574,1140,294,64,'exam','Examen en línea'],[908,1140,294,64,'ludo','Ludoteca'],[574,1234,294,64,'@toast:Downloads the lesson PDF','PDF descargable'],[908,1234,294,64,'webinar','Webinar'],[574,1328,294,64,'contacto','Soporte Académico']];
+const LMH=[[8,38,46,46,'@pop:menu','Open menu'],[110,35,160,60,'home','LEO Pharma Academy home']];
+const LMO='@toast:This screen was designed for desktop. Switch to Desktop to see it.';
+const LTAB=[[0,175,95,26,'datos','Mis datos'],[118,175,110,26,'cal','Mi calendario'],[240,175,100,26,'prog','Mi progreso'],[0,216,200,26,'const','Mis constancias y puntos']];
+const VEN={"d_all": [[390, 1126], [720, 1126], [1050, 1126], [390, 1756], [720, 1756], [1050, 1756], [390, 2386], [720, 2386], [1050, 2386], [390, 3016], [720, 3016], [1050, 3016], [390, 3646], [720, 3646], [1050, 3646], [390, 4276], [720, 4276], [1050, 4276], [390, 4906], [720, 4906], [1050, 4906], [390, 5536], [720, 5536], [1050, 5536], [720, 6166]], "d_ai": [[390, 2286], [720, 2286], [1050, 2286], [390, 2916], [720, 2916], [1050, 2916], [555, 3546], [885, 3546], [390, 4492], [720, 4492], [1050, 4492]], "d_pro": [[390, 2334], [720, 2334], [1050, 2334], [390, 2964], [720, 2964], [1050, 2964], [390, 3594], [720, 3594], [1050, 3594], [720, 4540]], "d_legal": [[390, 2314], [720, 2314], [1050, 2314], [390, 2944], [720, 2944], [1050, 2944]], "d_health": [[720, 1858], [720, 2804]], "d_re": [[720, 1877]], "m_ai": [[207, 2207], [207, 2787], [207, 3367], [207, 3947], [207, 4527], [207, 5107], [207, 5687], [207, 6267], [207, 7079], [207, 7659], [207, 8239]], "m_pro": [[207, 2224], [207, 2804], [207, 3384], [207, 3964], [207, 4544], [207, 5124], [207, 5704], [207, 6284], [207, 6864], [207, 7676]], "m_legal": [[207, 2257], [207, 2837], [207, 3417], [207, 3997], [207, 4577], [207, 5157]], "m_health": [[207, 1925], [207, 2737]]};
+const VHD=[[280,30,215,60,'home1','VL Academy home'],[630,40,100,40,'all','Schools'],[745,40,115,40,'learn','My Learning'],[998,36,160,48,'home','Log Out']];
+const VHM=[[110,40,190,55,'home1','VL Academy home'],[350,40,50,50,'@pop:menu','Open menu']];
+const VTY='@toast:You would type here',VLS='@toast:Course lessons are available to enrolled students only',VSH='@toast:Shares your achievement on LinkedIn',VRE='@toast:The Real Estate school was designed for desktop';
+const VCARD=t=>['ai','pro','legal','health','re'].map((k,i)=>[238+i*195,2307,182,353,t||k,['AI & Automation','Professional Skills','Legal Foundations','Virtual Healthcare','Real Estate'][i]]);
+const VPILL=y=>[[253,y,182,36,'ai','AI & Automation'],[443,y,160,36,'pro','Professional Skills'],[609,y,200,36,'legal','Legal Foundations'],[820,y,205,36,'health','Virtual Healthcare'],[1028,y,160,36,'re','Real Estate']];
+const VPILL2=y=>[[253,y,182,40,'ai','AI & Automation'],[445,y,160,40,'pro','Professional Skills'],[615,y,197,40,'legal','Legal Foundations'],[822,y,194,40,'health','Virtual Healthcare'],[1026,y,160,40,'re','Real Estate']];
+const VENR=k=>VEN['d_'+k].map(([x,y])=>[x-62,y-21,124,42,'course','Enroll Now']);
+const VENRM=k=>VEN['m_'+k].map(([x,y])=>[80,y-22,252,44,'course','Enroll Now']);
+const VDD=y=>[[55,y,302,42,'@pop:dd','Choose a school']];
+const IMV='@toast:Videos play here on the live site',IMT='@toast:This menu opens a list of topics, filters or archives',IMP='@toast:Adds another pet form';
+const IMH=[[5,45,50,50,'@pop:menu','Open menu'],[100,50,175,45,'home','Imagica.pet home'],[300,48,70,48,'@lang','Switch language']];
+const IMF=f=>[[20,f-5,135,35,'home','Imagica.pet home'],[228,f-9,80,22,'home','Home'],[228,f+13,80,22,'todo','Blog'],[228,f+35,80,22,'kids','Zona Kids'],[228,f+57,80,22,'contact','Contacto'],[228,f+79,80,22,'login','Cuenta']];
+const PR={
+w4u:{kind:'phone',dir:'w4u/',title:'Wash4u · interactive prototype',desc:'Book a laundry pickup from start to finish. Tap the buttons on the phone; tap anywhere else to reveal where you can click.',start:'splash',W:375,
+ list:['Welcome','Sign in','Choose a service','Pickup date','Delivery date','Cart','Payment','Track your order'],
+ pop:{img:'popup',w:375,h:425,ok:[153,310,70,38],to:'pedido',alt:'Your Wash4U service was booked successfully'},
+ sc:{splash:{s:0,H:812,auto:'signin',h:[[0,0,375,812,'signin','Open the app']]},
+ signin:{s:1,H:812,h:[[112,552,150,39,'home','Sign in']]},
+ home:{s:2,H:812,h:[[10,385,105,125,'lavado','Laundry service'],[330,58,36,36,'notif','Notifications'],N]},
+ notif:{s:2,H:812,h:[B,[18,178,350,48,'chat','Message the courier'],N]},
+ lavado:{s:2,H:812,h:[B,[312,258,36,32,'lavado2','Add laundry by weight'],N]},
+ lavado2:{s:2,H:812,h:[B,[245,654,120,29,'recoleccion','Continue'],N]},
+ recoleccion:{s:3,H:812,h:[B,[245,635,120,29,'entrega','Continue'],N]},
+ entrega:{s:4,H:812,h:[B,[245,635,120,29,'canasta','Continue'],N]},
+ canasta:{s:5,H:812,h:[B,[111,659,129,32,'home','Add another service'],[258,659,107,32,'pago','Proceed to payment'],N]},
+ pago:{s:6,H:812,h:[B,[40,170,305,42,'pago1','Pay with Mercado Pago'],[270,660,84,32,'pago1','Pay'],N]},
+ pago1:{s:6,H:812,h:[B,[270,660,84,32,'@popup','Pay'],N]},
+ pedido:{s:7,H:812,h:[[269,659,84,34,'seguimiento','Track your order'],[330,58,36,36,'notif','Notifications'],N]},
+ seguimiento:{s:7,H:812,h:[B,[220,563,145,31,'chat','Chat with the courier'],N]},
+ chat:{s:7,H:812,h:[B,N]}}},
+jn:{kind:'site',dir:'jn/',title:'Jaime Nacach · interactive prototype',desc:'A working website prototype: sticky navigation, a real 15-statement diagnostic that calculates your score, a contact form you can fill in and filterable media. Use the site, or jump to a page from this list.',start:'home',W:1440,
+ list:[['Home','home'],['About','about'],['Diagnostic','diag'],['Media','media'],['Contact','contact']],
+ pop:{img:'',w:1,h:1,ok:[0,0,0,0]},
+ sc:{home:{s:0,H:5491,f:4816,u:'jaimenacach.com',h:[[598,896,244,55,'diag','Take a Business Diagnostic'],[1125,1513,126,55,'about','Read more'],[312,3459,206,55,'@ext:https://www.virtuallatinos.com','Explore Virtual Latinos'],[652,4312,136,55,'media','Watch more'],[120,4641,230,55,'diag','Take Business Diagnostic'],[120,2205,360,600,'@toast:Videos play here on the live site','Play video: Managing people'],[540,2205,360,600,'@toast:Videos play here on the live site','Play video: The Latino Community'],[960,2205,360,600,'@toast:Videos play here on the live site','Play video: Definition of Leadership'],[120,3932,550,340,'@toast:Videos play here on the live site','Play video: CEO Minute'],[770,3932,550,340,'@toast:Videos play here on the live site','Play video: Voices and Legacy']]},
+ about:{s:1,H:3174,f:2524,u:'jaimenacach.com/about',h:[]},
+ diag:{s:2,H:1628,f:953,u:'jaimenacach.com/diagnostic',h:[[623,778,165,55,'home','Back home'],[828,778,165,55,'d1','Start diagnostic']]},
+ d1:{s:2,H:1440,f:765,q:0,u:'jaimenacach.com/diagnostic/vision',h:[]},
+ d2:{s:2,H:1440,f:765,q:3,u:'jaimenacach.com/diagnostic/ownership',h:[]},
+ d3:{s:2,H:1440,f:765,q:6,u:'jaimenacach.com/diagnostic/cadence',h:[]},
+ d4:{s:2,H:1440,f:765,q:9,u:'jaimenacach.com/diagnostic/decisions',h:[]},
+ d5:{s:2,H:1440,f:765,q:12,u:'jaimenacach.com/diagnostic/connection',h:[]},
+ r1:{s:2,H:1570,f:895,d:38,u:'jaimenacach.com/diagnostic/result',h:[[540,720,160,55,'home','Back home'],[740,720,160,55,'contact','Contact me']]},
+ r2:{s:2,H:1570,f:895,d:62,u:'jaimenacach.com/diagnostic/result',h:[[540,720,160,55,'home','Back home'],[740,720,160,55,'contact','Contact me']]},
+ r3:{s:2,H:1570,f:895,d:86,u:'jaimenacach.com/diagnostic/result',h:[[540,720,160,55,'home','Back home'],[740,720,160,55,'contact','Contact me']]},
+ media:{s:3,H:3218,f:2544,u:'jaimenacach.com/media',h:[[120,391,186,55,'@toast:The press kit downloads here on the live site','Download press kit'],[337,391,135,55,'@scroll:860','Latest news'],[639,2039,162,55,'@toast:All articles open here on the live site','View all articles'],[120,2368,133,55,'contact','Contact me']]},
+ contact:{s:4,H:1836,f:1161,u:'jaimenacach.com/contact',h:[]},
+ thanks:{s:4,H:1184,f:509,u:'jaimenacach.com/contact',h:[[640,318,160,55,'home','Back home']]}}},
+bb:{kind:'phone',dir:'bb/',title:'BlackBox · interactive prototype',desc:'Set up your BlackBox, trigger an emergency and explore your data. Tap the buttons on the phone; tap anywhere else to reveal where you can click.',start:'opening',W:375,VH:812,
+ list:['Welcome','Onboarding','Create account','Security','Safe places','Your BlackBox','Emergency','Your data'],
+ pop:{img:'',w:1,h:1,ok:[0,0,0,0]},
+ sc:{opening:{s:0,H:812,auto:'opening2',t:1300,h:[[0,0,375,812,'opening2','Open the app']]},
+ opening2:{s:0,H:812,auto:'welcome',t:1300,h:[[0,0,375,812,'welcome','Continue']]},
+ welcome:{s:0,H:812,h:[[0,180,375,500,'desc1','Next'],[144,724,81,34,'before','Skip']]},
+ desc1:{s:1,H:812,h:[[0,180,375,500,'desc2','Next'],[144,724,81,34,'before','Skip']]},
+ desc2:{s:1,H:812,h:[[0,180,375,500,'desc3','Next'],[144,724,81,34,'before','Skip']]},
+ desc3:{s:1,H:812,h:[[0,180,375,500,'desc4','Next'],[144,724,81,34,'before','Skip']]},
+ desc4:{s:1,H:812,h:[[0,180,375,500,'before','Next'],[144,724,81,34,'before','Skip']]},
+ before:{s:1,H:812,h:[[32,722,143,36,'welcome','Close the app'],[200,722,143,36,'create','Accept and continue']]},
+ create:{s:2,H:1056,h:[[104,972,170,35,'pin','Create account']]},
+ pin:{s:2,H:812,h:[[0,60,40,40,'@back','Back'],[105,384,170,35,'finger','Continue']]},
+ finger:{s:3,H:812,h:[[0,60,40,40,'@back','Back'],[95,240,185,180,'finger1','Touch the fingerprint sensor'],[105,632,170,35,'finger1','Continue']]},
+ finger1:{s:3,H:812,h:[[0,60,40,40,'@back','Back'],[105,632,170,35,'safe','Continue']]},
+ safe:{s:4,H:1367,h:[[0,60,40,40,'@back','Back'],[105,1284,170,36,'setup','Continue']]},
+ setup:{s:4,H:1008,h:[[0,60,40,40,'@back','Back'],[108,915,170,35,'craft0','Continue']]},
+ craft0:{s:5,H:812,auto:'craft1',t:450,h:[]},craft1:{s:5,H:812,auto:'craft2',t:450,h:[]},craft2:{s:5,H:812,auto:'craft3',t:450,h:[]},craft3:{s:5,H:812,auto:'craft4',t:450,h:[]},craft4:{s:5,H:812,auto:'new',t:700,h:[]},
+ new:{s:5,H:812,h:[[50,180,275,330,'location','Open your BlackBox'],[32,684,143,36,'off','Turn off'],[200,684,143,40,'emerg','Emergency']]},
+ inuse:{s:5,H:812,h:[[50,180,275,330,'location','Open your BlackBox'],[32,684,143,36,'off','Turn off'],[200,684,143,40,'emerg','Emergency']]},
+ off:{s:5,H:812,h:[[32,684,143,40,'inuse','Turn on'],[200,684,143,40,'emerg','Emergency']]},
+ emerg:{s:6,H:812,h:[[100,240,175,180,'emerg1','Confirm with your fingerprint'],[105,692,170,40,'@back','Cancel emergency']]},
+ emerg1:{s:6,H:812,h:[[105,692,170,40,'cancelled','Cancel emergency']]},
+ cancelled:{s:6,H:812,h:[[50,180,275,330,'location','Open your BlackBox'],[32,684,143,36,'off','Turn off'],[200,684,143,40,'emerg','Emergency']]},
+ location:{s:7,H:986,h:BAR},audio:{s:7,H:812,h:BAR},camera:{s:7,H:901,h:BAR},calls:{s:7,H:812,h:BAR},chat:{s:7,H:851,h:BAR},learn:{s:7,H:900,h:BAR},support:{s:7,H:812,h:BAR},shared:{s:7,H:812,h:BAR},
+ account:{s:7,H:812,h:[...BAR,[116,654,143,36,'signout','Sign out']]},
+ signout:{s:7,H:812,h:[[72,400,103,36,'account','Cancel'],[200,400,103,36,'shut1','Accept']]},
+ shut1:{s:7,H:812,auto:'shut2',t:700,h:[]},shut2:{s:7,H:812,auto:'shut3',t:700,h:[]},shut3:{s:7,H:812,auto:'login',t:1200,h:[]},
+ login:{s:7,H:812,h:[[105,519,170,35,'inuse','Log in']]}}},
+vet:{kind:'phone',dir:'vet/',title:'VetMe · interactive prototype',desc:'Book a vet visit at home, from sign-in to confirmation. Tap the buttons on the phone; tap anywhere else to reveal where you can click.',start:'opening',W:360,VH:800,
+ list:['Welcome','Sign in','Home','Find a vet','Vet profile','Booking','Payment','Confirmed'],
+ pop:{img:'',w:1,h:1,ok:[0,0,0,0]},
+ sc:{opening:{s:0,H:800,auto:'welcome',h:[[0,0,360,800,'welcome','Open the app']]},
+ welcome:{s:0,H:800,h:[[107,533,150,40,'signin','Sign in'],[107,635,150,40,'register','Register']]},
+ signin:{s:1,H:800,h:[[105,599,150,40,'home','Sign in']]},
+ register:{s:1,H:1125,h:[[22,45,30,40,'@back','Back'],[105,949,150,40,'regloc','Create account']]},
+ regloc:{s:1,H:1125,h:[[66,376,94,34,'home','Allow location'],[188,376,94,34,'home','Deny location']]},
+ home:{s:2,H:800,h:[[15,215,95,120,'nearby','Vet at your door'],[125,210,95,125,'dog','Dog products']]},
+ dog:{s:2,H:800,h:[[18,45,34,40,'@back','Back'],[318,40,34,34,'cart','Cart']]},
+ cart:{s:2,H:800,h:[[18,45,34,40,'@back','Back']]},
+ nearby:{s:3,H:800,h:[[18,45,34,40,'@back','Back'],[25,112,75,55,'fav','Favorites'],[135,112,75,55,'recents','Recents'],[250,112,75,55,'nearby','Nearby'],[20,455,320,65,'profile','Vet Martinez']]},
+ fav:{s:3,H:800,h:[[18,45,34,40,'@back','Back'],[25,112,75,55,'fav','Favorites'],[135,112,75,55,'recents','Recents'],[250,112,75,55,'nearby','Nearby'],[20,175,320,55,'profile','Vet Martinez']]},
+ recents:{s:3,H:800,h:[[18,45,34,40,'@back','Back'],[25,112,75,55,'fav','Favorites'],[135,112,75,55,'recents','Recents'],[250,112,75,55,'nearby','Nearby'],[20,175,320,55,'profile','Vet Martinez']]},
+ profile:{s:4,H:800,h:[[18,45,34,40,'@back','Back'],[135,362,75,52,'booking','Book it'],[245,362,60,52,'chat','Chat']]},
+ chat:{s:4,H:800,h:[[18,45,34,40,'@back','Back']]},
+ booking:{s:5,H:800,h:[[18,45,34,40,'@back','Back'],[183,687,71,25,'@back','Back'],[269,687,71,25,'payment','Next']]},
+ payment:{s:6,H:800,h:[[18,45,34,40,'@back','Back'],[20,160,320,45,'card','Credit card'],[20,220,320,45,'touchid','Touch ID'],[183,687,71,25,'@back','Back'],[269,687,71,25,'touchid','Book it']]},
+ card:{s:6,H:800,h:[[18,45,34,40,'@back','Back'],[20,220,320,45,'touchid','Touch ID'],[183,687,71,25,'@back','Back'],[269,687,71,25,'okcard','Book it']]},
+ touchid:{s:6,H:800,h:[[18,45,34,40,'@back','Back'],[20,160,320,45,'card','Credit card'],[110,370,140,140,'oktouch','Touch the fingerprint sensor'],[183,687,71,25,'@back','Back'],[269,687,71,25,'oktouch','Book it']]},
+ okcard:{s:7,H:800,h:[[132,392,94,34,'homevet','OK']]},
+ oktouch:{s:7,H:800,h:[[132,392,94,34,'homevet','OK']]},
+ homevet:{s:7,H:800,h:[[0,105,360,60,'chat','Active appointment: chat with Vet Martinez'],[15,280,95,115,'nearby','Vet at your door']]}}},
+bbd:{kind:'web',dir:'bbd/',title:'BlackBox · responsive website',desc:'The desktop site where trusted contacts open a shared BlackBox. Use the navigation, the Shared Box button and the five data tabs, or jump to a page from this list.',start:'home',W:1440,
+ list:[['Home','home'],['Shared Box · Location','loc'],['Shared Box · Photos','cam'],['Shared Box · Audios','aud'],['Shared Box · Chats','chat'],['Shared Box · Calls','calls']],
+ pop:{img:'',w:1,h:1,ok:[0,0,0,0]},
+ sc:{home:{s:0,H:5997,u:'blackbox.app',h:[...BBD(5707),[990,798,210,40,'cam','Open a Shared Box'],[1033,4847,166,40,BBX,'See more'],[1033,5491,166,40,BBX,'See more']]},
+ loc:{s:1,H:2233,u:'blackbox.app/shared-box/location',h:[...BBD(1943),...BBT]},
+ cam:{s:2,H:2107,u:'blackbox.app/shared-box/photos',h:[...BBD(1817),...BBT]},
+ aud:{s:3,H:1718,u:'blackbox.app/shared-box/audios',h:[...BBD(1428),...BBT]},
+ chat:{s:4,H:2112,u:'blackbox.app/shared-box/chats',h:[...BBD(1822),...BBT]},
+ calls:{s:5,H:1555,u:'blackbox.app/shared-box/calls',h:[...BBD(1265),...BBT]}}},
+bbm:{kind:'phone',dir:'bbm/',title:'BlackBox · responsive website',desc:'The mobile site: sign up, log in, open a shared BlackBox with its PIN, manage your account and contact support. Tap the buttons on the phone; tap anywhere else to reveal where you can click.',start:'home',W:375,VH:812,
+ list:['Home','Sign up & log in','Open a Shared Box','Shared Box data','Account','Support'],
+ pop:{img:'',w:1,h:1,ok:[0,0,0,0]},
+ sc:{home:{s:0,H:3025,h:[...BBM(2795),[289,56,70,32,'create','Sign up'],[248,58,32,32,'login','Log in'],[248,328,111,32,'login','Shared Box'],[262,2425,97,32,BBX,'See more'],[262,2691,97,32,BBX,'See more']]},
+ home1:{s:0,H:3025,h:[...BBM(2795),[248,328,111,32,'sblist','Shared Box']]},
+ create:{s:1,H:1425,h:[...BBM(1195),[8,126,44,40,'@back','Back'],[105,1056,165,26,'login','I already have an account'],[104,1108,170,32,'pin','Continue']]},
+ pin:{s:1,H:1080,h:[...BBM(850),[8,126,44,40,'@back','Back'],[105,464,170,32,'home1','Create account']]},
+ login:{s:1,H:1080,h:[...BBM(850),[8,126,44,40,'@back','Back'],[105,595,170,32,'home1','Log in'],[110,780,155,24,'create','Sign up']]},
+ sblist:{s:2,H:812,h:[...BBM(582),[276,225,74,32,'sbpin','See Norma’s BlackBox'],[276,301,74,32,'sbpin','See Jenna’s BlackBox']]},
+ sbpin:{s:2,H:812,h:[...BBM(582),[105,464,170,32,'sbok','Validate it']]},
+ sbok:{s:2,H:812,h:[...BBM(582),[76,463,103,32,'sblist','Cancel'],[196,463,103,32,'chk0','Accept']]},
+ chk0:{s:2,H:834,auto:'chk1',t:500,h:[]},chk1:{s:2,H:834,auto:'chk2',t:500,h:[]},chk2:{s:2,H:834,auto:'chk3',t:500,h:[]},chk3:{s:2,H:834,auto:'loc',t:700,h:[]},
+ loc:{s:3,H:1274,h:[...BBM(1044),...BBMT]},cam:{s:3,H:1159,h:[...BBM(929),...BBMT]},aud:{s:3,H:1022,h:[...BBM(792),...BBMT]},chat:{s:3,H:1124,h:[...BBM(894),...BBMT]},calls:{s:3,H:1012,h:[...BBM(782),...BBMT]},
+ account:{s:4,H:958,h:[...BBM(728),[59,505,115,33,BBS,'Get it on Google Play'],[200,505,115,33,BBS,'Download on the App Store'],[116,592,143,32,'accpop','Sign out'],[120,655,135,24,'accdel','Delete my account']]},
+ accpop:{s:4,H:958,h:[[72,406,103,32,'account','Cancel'],[200,406,103,32,'@out','Accept']]},
+ accdel:{s:4,H:958,h:[[72,450,103,32,'account','Cancel'],[200,450,103,32,'del0','Accept']]},
+ del0:{s:4,H:834,auto:'del1',t:450,h:[]},del1:{s:4,H:834,auto:'del2',t:450,h:[]},del2:{s:4,H:834,auto:'del3',t:450,h:[]},del3:{s:4,H:834,auto:'del4',t:450,h:[]},del4:{s:4,H:834,auto:'deleted',t:600,h:[]},
+ deleted:{s:4,H:834,h:[...BBM(604),[0,100,375,500,'@out','Back to home']]},
+ support:{s:5,H:812,h:[...BBM(582),[20,180,340,45,'sup2','Report an issue'],[20,245,340,35,'sup3','Terms and conditions']]},
+ sup2:{s:5,H:812,h:[...BBM(582),[20,180,340,45,'support','Report an issue'],[18,240,340,170,'@toast:You would type your message here','Message'],[251,430,97,32,'suppop','Send it'],[20,500,340,35,'sup3','Terms and conditions']]},
+ suppop:{s:5,H:812,h:[[136,336,103,32,'support','Accept']]},
+ sup3:{s:5,H:812,h:[...BBM(582),[20,180,340,45,'sup2','Report an issue'],[20,245,340,35,'support','Terms and conditions']]}}},
+imgm:{kind:'phone',dir:'imgm/',title:'Imagica.pet · mobile website',desc:'The responsive mobile site: side menu, blog and articles with comments, kids zone, contact, sign-in, sign-up, password recovery and your account. Tap the buttons on the phone; tap anywhere else to reveal where you can click.',start:'todo',W:375,VH:812,
+ list:['Home','Blog','Article','Kids zone','Contact','Sign in & sign up','My account'],
+ pop:{img:'',w:1,h:1,ok:[0,0,0,0]},
+ pops:{menu:{img:'menu',w:244,h:780,side:1,b:[[200,8,40,44,'@ok','Close menu'],...['Home','Blog','Zona Kids','Contacto','Cuenta'].map((t,i)=>[15,279+i*49,200,34,['home','todo','kids','contact','login'][i],t])]},
+  thanks:{img:'p_thanks',w:322,h:273,b:[[288,5,30,30,'@ok','Close'],[94,205,134,35,'@ok','Aceptar']]},
+  upload:{img:'p_upload',w:322,h:273,b:[[284,5,30,30,'@ok','Close'],[35,202,115,36,'@ok','Usar cámara'],[162,200,135,37,'@ok','Buscar']]},
+  uploadacc:{img:'p_upload',w:322,h:273,b:[[284,5,30,30,'@ok','Close'],[35,202,115,36,'acc2','Usar cámara'],[162,200,135,37,'acc2','Buscar']]},
+  reset:{img:'p_reset',w:322,h:309,b:[[288,5,30,30,'@ok','Close'],[30,190,262,40,'@toast:You would type your email here','Email'],[94,247,134,35,'@pop:sent','Aceptar']]},
+  sent:{img:'p_sent',w:322,h:309,b:[[288,5,30,30,'@ok','Close'],[94,247,134,35,'reset','Aceptar']]},
+  created:{img:'p_created',w:322,h:273,b:[[94,205,134,35,'acc','Aceptar']]},
+  changed:{img:'p_changed',w:322,h:273,b:[[94,205,134,35,'login','Aceptar']]}},
+ sc:{todo:{s:1,H:2389,h:[...IMF(2205),[17,194,100,25,IMT,'Temas'],[138,194,100,25,IMT,'Filtros'],[259,194,95,24,IMT,'Archivos'],[80,262,250,190,'art','¿Cómo aprender del lenguaje de los perros?'],[125,577,124,35,'art','Leer más'],[80,640,250,190,'art2','¿Cómo es ser un perro?'],[125,955,124,35,'art2','Leer más'],...IMH]},
+ home:{s:0,H:4004,h:[...IMF(3820),[0,112,375,230,IMV,'Play video'],[30,640,315,75,IMV,'Our videos'],[125,1062,124,35,'todo','Leer más'],...IMH]},
+ ehome:{s:0,H:3913,h:[...IMF(3729),[0,112,375,230,IMV,'Play video'],[125,1111,124,35,'todo','Read more'],...IMH]},
+ blog:{s:1,H:6916,h:[...IMF(6732),[17,194,100,25,IMT,'Temas'],[138,194,100,25,IMT,'Filtros'],[259,194,95,24,IMT,'Archivos'],[80,262,250,190,'art','¿Cómo aprender del lenguaje de los perros?'],[123,568,124,35,'art','Leer más'],[80,640,250,190,'art2','¿Cómo es ser un perro?'],[123,946,124,35,'art2','Leer más'],...IMH]},
+ art:{s:2,H:3392,h:[...IMF(3208),[17,298,100,25,IMT,'Temas'],[138,298,100,25,IMT,'Filtros'],[259,298,95,24,IMT,'Archivos'],[328,350,45,50,'art2','Next article'],[40,3045,300,40,'@toast:Thanks for rating this article','Rate this article'],[70,3100,240,26,'artc','¿Quieres dejarnos un comentario?'],...IMH]},
+ artc:{s:2,H:3555,h:[...IMF(3371),[328,350,45,50,'art2','Next article'],[70,3100,240,26,'art','Hide comment form'],[42,3145,290,90,'@toast:You would type your comment here','Comment'],[125,3258,124,35,'@pop:thanks','Enviar'],...IMH]},
+ art2:{s:2,H:2015,h:[...IMF(1831),[2,350,45,50,'art','Previous article'],...IMH]},
+ kids:{s:3,H:865,h:[[10,180,355,450,'@toast:Each element on the board opens a kids section','Kids zone board'],[10,145,145,35,'home','Back to Imagica.pet']]},
+ contact:{s:4,H:2062,h:[...IMF(1878),[20,1430,335,200,'@toast:You would type your message here','Message'],[124,1660,124,35,'@pop:thanks','Enviar'],...IMH]},
+ login:{s:5,H:981,h:[...IMF(780),[190,330,185,45,'register','Registrarse'],[10,598,170,28,'@pop:reset','Restablecer contraseña'],[120,672,134,35,'acc','Iniciar sesión'],...IMH]},
+ register:{s:5,H:1509,h:[...IMF(1325),[0,330,185,45,'login','Iniciar sesión'],[14,454,50,50,'@pop:upload','Subir foto'],[120,1204,134,35,'@pop:created','Crear cuenta'],...IMH]},
+ reset:{s:5,H:865,h:[...IMF(661),[105,536,166,35,'@pop:changed','Cambiar contraseña'],...IMH]},
+ acc:{s:6,H:865,h:[...IMF(661),[17,338,75,75,'@pop:uploadacc','Cambiar foto'],[205,538,170,30,'acc3','Agregar una mascota'],...IMH]},
+ acc2:{s:6,H:1004,h:[...IMF(800),[205,662,170,30,'acc4','Agregar otra mascota'],...IMH]},
+ acc3:{s:6,H:1004,h:[...IMF(800),[17,338,75,75,'@pop:uploadacc','Cambiar foto'],[205,662,170,30,IMP,'Agregar otra mascota'],...IMH]},
+ acc4:{s:6,H:1146,h:[...IMF(942),[205,784,170,30,IMP,'Agregar otra mascota'],...IMH]}}},
+vla:{kind:'web',dir:'vla/',title:'VL Academy · interactive prototype',desc:'Log in, browse the five schools, open a course and see the completion and My Learning screens. Internal project: the live Academy sits behind Virtual Latinos credentials, so this prototype covers the screens designed in Figma. Course lessons are not included.',start:'home',W:1440,
+ list:[['Home','home'],['Log in','login'],['All courses','all'],['AI & Automation','ai'],['Professional Skills','pro'],['Legal Foundations','legal'],['Virtual Healthcare','health'],['Real Estate','re'],['Course','course'],['Course completed','done'],['My Learning','learn']],
+ pop:{img:'',w:1,h:1,ok:[0,0,0,0]},
+ sc:{home:{s:0,H:5522,u:'academy.virtuallatinos.com',h:[[280,30,215,60,'home','VL Academy home'],[988,36,170,48,'login','Start Learning'],[240,676,205,48,'login','Explore the Schools'],...VCARD('login'),[242,3824,188,44,'login','Start This Course'],[240,4967,165,44,'login','Start Learning']]},
+ home1:{s:0,H:5522,u:'academy.virtuallatinos.com',h:[...VHD,[240,676,205,48,'all','Explore the Schools'],...VCARD(),[242,3824,188,44,'course','Start This Course'],[240,4967,165,44,'all','Start Learning']]},
+ login:{s:1,H:1380,u:'academy.virtuallatinos.com/login',h:[[614,30,212,60,'home','VL Academy home'],[553,524,334,46,VTY,'Email address'],[553,599,334,46,VTY,'Password'],[640,717,160,48,'home1','Log In']]},
+ all:{s:2,H:6797,u:'academy.virtuallatinos.com/schools',h:[...VHD,...VPILL(333),...VENR('all')]},
+ ai:{s:3,H:5767,u:'academy.virtuallatinos.com/schools/ai-automation',h:[...VHD,...VPILL(334),[313,1370,135,34,'course','Learn Now!'],...VENR('ai')]},
+ pro:{s:4,H:5815,u:'academy.virtuallatinos.com/schools/professional-skills',h:[...VHD,...VPILL(334),[312,1428,156,36,'course','Start Learning'],...VENR('pro')]},
+ legal:{s:5,H:4194,u:'academy.virtuallatinos.com/schools/legal-foundations',h:[...VHD,...VPILL(334),[313,1428,153,37,'course','Start Learning'],...VENR('legal')]},
+ health:{s:6,H:4079,u:'academy.virtuallatinos.com/schools/virtual-healthcare',h:[...VHD,...VPILL(334),...VENR('health')]},
+ re:{s:7,H:3078,u:'academy.virtuallatinos.com/schools/real-estate',h:[...VHD,...VPILL(334),...VENR('re')]},
+ course:{s:8,H:2379,u:'academy.virtuallatinos.com/courses/greatest-virtual-assistant',h:[...VHD,[605,480,178,48,'done','Resume Course'],...[767,904,1041,1178].map(y=>[281,y,880,82,VLS,'Open module'])]},
+ done:{s:9,H:2180,u:'academy.virtuallatinos.com/courses/greatest-virtual-assistant/complete',h:[...VHD,[370,730,140,30,'@toast:Downloads your certificate','Get My Certificate'],[350,839,180,48,VSH,'Share on LinkedIn'],[630,839,180,48,VSH,'Share on LinkedIn'],...VPILL2(1083),[313,1386,134,42,'course','Learn Now!']]},
+ learn:{s:10,H:2836,u:'academy.virtuallatinos.com/my-learning',h:[...VHD,...VPILL2(482),[314,785,132,41,'course','Learn Now!'],...[1103,1248,1393,1538].map(y=>[240,y,543,130,'course','Open course'])]}}},
+vlam:{kind:'phone',dir:'vlam/',title:'VL Academy · mobile',desc:'The mobile Academy: side menu, school selector, course page, completion and My Learning. Internal project: the live Academy sits behind Virtual Latinos credentials, so this prototype covers the screens designed in Figma. Course lessons are not included.',start:'home',W:412,VH:892,
+ list:['Home','Log in','Schools','Course','Course completed','My Learning'],
+ pop:{img:'',w:1,h:1,ok:[0,0,0,0]},
+ pops:{menu:{img:'menu',w:329,h:899,side:'r',b:[[271,56,38,38,'@ok','Close menu'],[217,254,92,26,'learn','My Learning'],...[['ai','AI & Automation'],['pro','Professional Skills'],['legal','Legal Foundations'],['health','Virtual Healthcare'],[VRE,'Real Estate']].map((x,i)=>[176,345+i*36,135,26,x[0],x[1]]),[43,598,244,43,'home','Log Out']]},
+  dd:{img:'dd',w:302,h:321,b:[[0,0,302,42,'@ok','Close'],...[['ai','AI & Automation'],['pro','Professional Skills'],['legal','Legal Foundations'],['health','Virtual Healthcare'],[VRE,'Real Estate']].map((x,i)=>[13,60+i*50,276,38,x[0],x[1]])]}},
+ sc:{home:{s:0,H:6878,h:[[110,40,190,55,'home','VL Academy home'],[350,40,50,50,'login','Open menu'],[75,458,262,44,'login','Explore the Schools'],[21,2774,180,348,'login','AI & Automation'],[209,2774,180,348,'login','Professional Skills'],[155,4810,175,36,'login','Start This Course'],[158,5895,170,36,'login','Start Learning']]},
+ home1:{s:0,H:7038,h:[...VHM,[80,458,252,44,'ai','Explore the Schools'],[22,2771,180,341,'ai','AI & Automation'],[216,2771,180,341,'pro','Professional Skills'],[153,4806,180,36,'course','Start This Course'],[85,5824,245,36,'ai','Start Learning']]},
+ login:{s:1,H:1463,h:[[110,40,190,55,'home','VL Academy home'],[56,424,300,40,VTY,'Email address'],[56,489,300,40,VTY,'Password'],[81,592,250,44,'home1','Log In']]},
+ ai:{s:2,H:9759,h:[...VHM,...VDD(287),[49,1388,148,43,'course','Start Learning Today'],...VENRM('ai')]},
+ pro:{s:2,H:9196,h:[...VHM,...VDD(288),[75,1410,130,40,'course','Start Learning'],...VENRM('pro')]},
+ legal:{s:2,H:6677,h:[...VHM,...VDD(288),[75,1440,110,40,'course','Start Learning'],...VENRM('legal')]},
+ health:{s:2,H:4257,h:[...VHM,...VDD(288),...VENRM('health')]},
+ course:{s:3,H:2629,h:[...VHM,[82,490,250,42,'done','Resume Course'],...[706,841,975,1110].map(y=>[64,y,276,80,VLS,'Open module'])]},
+ done:{s:4,H:2835,h:[...VHM,[140,700,140,26,'@toast:Downloads your certificate','Get My Certificate'],[80,810,250,40,VSH,'Share on LinkedIn'],[80,1100,250,40,VSH,'Share on LinkedIn'],...VDD(1546),[50,1736,146,38,'course','Start Learning Today']]},
+ learn:{s:5,H:4081,h:[...VHM,...VDD(419),[49,569,147,40,'course','Start Learning'],[20,890,372,101,'course','Introduction to ChatGPT'],[20,1011,372,105,'course','Introduction to Noem.ai'],[20,1131,372,117,'course','Online Communication Skills'],[20,1269,372,90,'course','How to be the Greatest Virtual Assistant']]}}},
+leo:{kind:'web',dir:'leo/',title:'LEO Pharma Academy · interactive prototype',desc:'Enter the portal, browse the therapeutic areas, open a psoriasis lesson, take the online exam and see the webinar, game room, account and support screens. Internal project: the live portal requires LEO Pharma credentials, so this prototype shows the designed screens.',start:'welcome',W:1440,
+ list:[['Welcome','welcome'],['Home','home'],['Therapeutic areas','areas'],['Psoriasis lesson','pso'],['Online exam','exam'],['Webinar','webinar'],['Game room','ludo'],['How it works','como'],['My account','cuenta'],['Contact & support','contacto'],['Privacy & terms','aviso']],
+ pop:{img:'',w:1,h:1,ok:[0,0,0,0]},
+ sc:{welcome:{s:0,H:1024,u:'academy.leo-pharma.mx',h:[[282,748,210,60,'home','Aceptar y continuar'],[532,748,208,60,'@toast:Closes the portal','Salir'],[240,690,520,20,'aviso','Aviso de privacidad']]},
+ home:{s:1,H:3810,u:'academy.leo-pharma.mx/inicio',h:[...LH,[990,810,210,60,'pso','Continuar Curso'],[284,2110,416,274,'pso','Psoriasis'],[740,2110,416,274,'inf','Infecciones de la piel'],[284,2424,416,274,'derm','Dermatitis atópica'],[740,2424,416,274,'acne','Acné'],[284,2856,416,274,'otros','Otros temas']]},
+ areas:{s:2,H:2070,u:'academy.leo-pharma.mx/areas-terapeuticas',h:[...LH,[284,320,414,274,'pso','Psoriasis'],[740,320,414,274,'inf','Infecciones de la piel'],[284,636,414,274,'derm','Dermatitis atópica'],[740,636,414,274,'acne','Acné'],[284,1120,414,274,'otros','Otros temas']]},
+ pso:{s:3,H:2080,u:'academy.leo-pharma.mx/psoriasis/detectemos-la-psoriasis',h:[...LH,...LT,...LB]},
+ pso_diag:{s:3,H:2080,u:'academy.leo-pharma.mx/psoriasis/diagnostico',h:[...LH,...LT,...LB]},
+ pso_trat:{s:3,H:2080,u:'academy.leo-pharma.mx/psoriasis/tratamientos',h:[...LH,...LT,...LB]},
+ inf:{s:2,H:1873,u:'academy.leo-pharma.mx/infecciones-de-la-piel',h:[...LH]},
+ derm:{s:2,H:1960,u:'academy.leo-pharma.mx/dermatitis-atopica',h:[...LH]},
+ acne:{s:2,H:1918,u:'academy.leo-pharma.mx/acne',h:[...LH]},
+ otros:{s:2,H:1951,u:'academy.leo-pharma.mx/otros-temas',h:[...LH]},
+ exam:{s:4,H:3257,u:'academy.leo-pharma.mx/psoriasis/examen',h:[...LH,[240,300,40,40,'@back','Back'],[946,2600,170,48,'@toast:Answers sent: your score appears in My account','Enviar']]},
+ webinar:{s:5,H:1624,u:'academy.leo-pharma.mx/psoriasis/webinar',h:[...LH]},
+ ludo:{s:6,H:1624,u:'academy.leo-pharma.mx/psoriasis/ludoteca',h:[...LH,[1028,900,172,48,'@toast:Checks your crossword answers','Revisar']]},
+ como:{s:7,H:1775,u:'academy.leo-pharma.mx/como-funciona',h:[...LH]},
+ cuenta:{s:8,H:2126,u:'academy.leo-pharma.mx/mi-cuenta',h:[...LH,[824,644,170,48,'@toast:Changes discarded','Cancelar'],[1028,644,172,48,'@toast:Your details were saved','Guardar cambios'],[1028,1522,172,48,'@toast:Downloads your certificate','Descargar']]},
+ contacto:{s:9,H:1865,u:'academy.leo-pharma.mx/contacto',h:[...LH,[902,630,170,48,'@toast:Your request was sent to technical support','Enviar'],[902,1021,170,48,'@toast:Your request was sent to academic support','Enviar']]},
+ aviso:{s:10,H:2430,u:'academy.leo-pharma.mx/aviso-de-privacidad',h:[...LH]}}},
+leom:{kind:'phone',dir:'leom/',title:'LEO Pharma Academy · mobile',desc:'The mobile portal: side menu, therapeutic areas, a psoriasis lesson with its syllabus, the online exam, your account tabs and the support forms with their confirmations. Internal project: the live portal requires LEO Pharma credentials, so this prototype shows the designed screens.',start:'welcome',W:375,VH:812,
+ list:['Welcome','Home','Therapeutic areas','Online exam','My account','Contact & support','Privacy & terms'],
+ pop:{img:'',w:1,h:1,ok:[0,0,0,0]},
+ pops:{menu:{img:'menu',w:261,h:812,side:1,b:[[205,22,48,44,'@ok','Close menu'],[18,305,225,34,'areas','Áreas Terapéuticas'],[18,352,225,34,'como','¿Cómo funciona?'],[18,401,225,34,'contacto','Contacto y Soporte'],[18,448,225,50,'aviso','Aviso de Privacidad'],[18,508,225,34,'datos','Mi cuenta']]}},
+ sc:{welcome:{s:0,H:1149,h:[[108,920,157,44,'home','Aceptar y continuar'],[108,990,157,44,'@toast:Closes the portal','Salir']]},
+ home:{s:1,H:3081,h:[...LMH,[102,610,157,44,'pso','Continuar Curso'],[14,1327,174,329,'pso','Psoriasis'],[205,1327,158,329,LMO,'Infecciones de la piel'],[14,1693,174,329,LMO,'Dermatitis atópica'],[205,1693,158,329,LMO,'Acné']]},
+ como:{s:1,H:1544,h:[...LMH]},
+ areas:{s:2,H:2857,h:[...LMH,[14,199,347,369,'pso','Psoriasis']]},
+ pso:{s:2,H:1506,h:[...LMH,[15,158,230,32,'pso_menu','Temario Psoriasis'],[10,704,173,38,'exam','Examen en línea'],[190,704,174,38,'@toast:Downloads the lesson PDF','PDF descargable'],[10,755,173,38,LMO,'Ludoteca'],[190,755,174,38,LMO,'Webinar'],[10,806,175,38,'contacto','Soporte Académico']]},
+ pso_menu:{s:2,H:1592,h:[...LMH,[15,158,230,32,'pso','Temario Psoriasis'],[40,195,250,22,'pso','Detectemos la Psoriasis'],[40,219,250,22,'@toast:Next lesson in this syllabus','Diagnóstico de primer contacto'],[40,242,250,22,'@toast:Next lesson in this syllabus','Tratamientos de primer contacto'],[10,790,173,38,'exam','Examen en línea'],[10,892,175,38,'contacto','Soporte Académico']]},
+ exam:{s:3,H:3057,h:[...LMH,[188,2474,157,44,'@toast:Answers sent: your score appears in My account','Enviar']]},
+ datos:{s:4,H:1519,h:[...LMH,...LTAB,[12,920,157,44,'@toast:Changes discarded','Cancelar'],[200,920,157,44,'@toast:Your details were saved','Guardar cambios']]},
+ cal:{s:4,H:1429,h:[...LMH,...LTAB]},prog:{s:4,H:1429,h:[...LMH,...LTAB]},const:{s:4,H:1319,h:[...LMH,...LTAB]},
+ contacto:{s:5,H:1083,h:[...LMH,[20,218,175,30,'tec','Soporte Técnico'],[20,260,185,30,'aca','Soporte Académico']]},
+ tec:{s:5,H:1476,h:[...LMH,[20,218,175,30,'contacto','Soporte Técnico'],[104,570,157,44,'tec_pop','Enviar']]},
+ tec_pop:{s:5,H:1476,h:[[104,440,157,44,'contacto','Aceptar']]},
+ aca:{s:5,H:1476,h:[...LMH,[20,218,175,30,'contacto','Soporte Técnico'],[104,625,157,44,'aca_pop','Enviar']]},
+ aca_pop:{s:5,H:1476,h:[[104,440,157,44,'contacto','Aceptar']]},
+ aviso:{s:6,H:2188,h:[...LMH]}}},
+img:{kind:'web',dir:'img/',title:'Imagica.pet · interactive prototype',desc:'Explore the website: blog, kids zone, contact and sign-in. Click links on the page, or jump to a section from this list.',start:'home',W:1440,
+ list:[['Home','home'],['Blog','blog'],['Article','art'],['Kids zone','kids'],['Drawing of the month','dibujo'],['Contact','contacto'],['Sign in','login'],['My account','cuenta']],
+ pop:{img:'popup',w:650,h:471,ok:[236,356,176,36],alt:'Thanks for your comment'},
+ sc:{home:{s:0,H:4505,u:'imagica.pet',h:[...NAV,[283,3644,877,295,'blog','Read our blog']]},
+ ehome:{s:0,H:4079,u:'imagica.pet/en',h:[...NAV,[283,3218,877,295,'blog','Read our blog']]},
+ blog:{s:1,H:4768,u:'imagica.pet/blog',h:[...NAV,...TABS,[241,860,583,400,'art','How to learn dog body language'],[241,1460,124,29,'art','Read more']]},
+ b2:{s:1,H:2807,u:'imagica.pet/blog/informacion-que-ayuda',h:[...NAV,...TABS]},
+ b3:{s:1,H:4080,u:'imagica.pet/blog/defensores',h:[...NAV,...TABS]},
+ b4:{s:1,H:3412,u:'imagica.pet/blog/protectores',h:[...NAV,...TABS]},
+ b5:{s:1,H:2653,u:'imagica.pet/blog/historias-de-mestizos',h:[...NAV,...TABS]},
+ b6:{s:1,H:2679,u:'imagica.pet/blog/noticias',h:[...NAV,...TABS]},
+ art:{s:2,H:3777,u:'imagica.pet/blog/lenguaje-de-los-perros',h:[...NAV,BK,[860,650,300,100,'art2','Next article'],[400,3235,270,35,'artc','Leave a comment']]},
+ artc:{s:2,H:3983,u:'imagica.pet/blog/lenguaje-de-los-perros#comentarios',h:[...NAV,BK,[710,3432,114,34,'@popup','Send comment']]},
+ art2:{s:2,H:2723,u:'imagica.pet/blog/como-es-ser-un-perro',h:[...NAV,BK]},
+ kids:{s:3,H:1024,u:'imagica.pet/zona-kids',h:[[30,120,460,95,'home','Imagica.pet home'],[900,260,400,170,'sabias','Did you know?'],[780,520,220,210,'dibujo','Drawing of the month'],[290,600,140,80,'golfo','Mixed-breed stories'],[540,690,220,70,'recom','Recommendations']]},
+ dibujo:{s:4,H:1024,u:'imagica.pet/zona-kids/dibujo-del-mes',h:[MENU,[860,850,180,70,'dibujoc','Upload a drawing']]},
+ dibujoc:{s:4,H:1024,u:'imagica.pet/zona-kids/dibujo-del-mes/cargar',h:[[410,86,90,72,'dibujo','Back'],[700,806,160,44,'dibujo','Send drawing']]},
+ sabias:{s:3,H:1024,u:'imagica.pet/zona-kids/sabias-que',h:[MENU]},
+ recom:{s:3,H:1024,u:'imagica.pet/zona-kids/recomendaciones',h:[MENU]},
+ golfo:{s:3,H:1024,u:'imagica.pet/zona-kids/historias/golfo',h:[MENU]},
+ contacto:{s:5,H:2842,u:'imagica.pet/contacto',h:[...NAV,[995,2298,124,29,'@popup','Send message']]},
+ login:{s:6,H:1473,u:'imagica.pet/iniciar-sesion',h:[...NAV,[880,440,160,45,'registro','Create an account'],[450,875,176,29,'cuenta','Sign in']]},
+ registro:{s:6,H:1953,u:'imagica.pet/registro',h:[...NAV,[400,440,170,45,'login','Sign in'],[451,1378,176,29,'cuenta','Create account']]},
+ cuenta:{s:7,H:1794,u:'imagica.pet/mi-cuenta',h:[...NAV]}}}
+};
+const dlg=document.getElementById('proto'),wrap=document.getElementById('pt-wrap'),stage=document.getElementById('pt-stage'),st=document.getElementById('pt-steps'),hb=document.getElementById('pt-hints');
+let K,cur,hist=[],ordered=false,pop=false,timer,hints=false;
+const pc=(v,t)=>(v/t*100).toFixed(3)+'%';
+const btn=(h,W,H)=>`<button class="hs" type="button" data-go="${h[4]}" aria-label="${h[5]}" style="left:${pc(h[0],W)};top:${pc(h[1],H)};width:${pc(h[2],W)};height:${pc(h[3],H)}"></button>`;
+
+const HDR=[[121,28,242,54,'home','Jaime Nacach home'],[855,30,63,50,'home','Home'],[932,30,64,50,'about','About'],[1010,30,146,50,'diag','Diagnostic Form'],[1170,30,65,50,'media','Media'],[1249,30,78,50,'contact','Contact']];
+const FT=[[194,392,232,55,'diag','Take Business Diagnostic'],[630,392,180,55,'contact','Invite me to speak'],[1032,392,196,55,'contact','Explore partnerships'],[140,528,140,60,'home','Jaime Nacach home'],[935,532,52,44,'home','Home'],[1000,532,52,44,'about','About'],[1065,532,118,44,'diag','Diagnostic Form'],[1196,532,55,44,'media','Media'],[1262,532,64,44,'contact','Contact']];
+const OPTS=['Not true today','Sometimes true','Mostly true','Very true','Consistently true'],OX=[224,432,640,848,1056],OY=[253,372,491];
+const CHIPS=['1 - 5','5- 11','11 - 30','30 +'],FLT=[['all','All',906,911,74,61],['press','Press',991,911,92,61],['int','Interviews',1096,911,127,61],['blog','Blog',1236,911,86,61]];
+const CARDS=[[120,1028,'press'],[530,1028,'int'],[940,1028,'pod'],[120,1533,'blog'],[530,1533,'feat'],[940,1533,'event']];
+const MHDR=[[73,40,215,50,'home','Jaime Nacach home'],[308,40,50,50,'@menu','Open menu']];
+const MFT=[[77,372,206,40,'diag','Take Business Diagnostic'],[99,549,162,40,'contact','Invite me to speak'],[92,726,176,40,'contact','Explore partnerships'],[12,804,46,40,'home','Home'],[64,804,50,40,'about','About'],[118,804,110,40,'diag','Diagnostic Form'],[234,804,50,40,'media','Media'],[290,804,58,40,'contact','Contact']];
+const MMENU=[[304,40,52,52,'@close','Close menu'],...['Home','About','Diagnostic Form','Media','Contact'].map((t,i)=>[90,200+i*54,180,40,['home','about','diag','media','contact'][i],t]),[99,478,162,40,'contact','Invite me to speak'],[92,548,176,40,'contact','Explore partnerships'],[77,618,206,40,'diag','Take Business Diagnostic']];
+const VT='@toast:Videos play here on the live site';
+const MSC={home:{H:7471,f:6447,h:[[78,872,204,40,'diag','Take a Business Diagnostic'],[123,1917,114,39,'about','Read more'],[88,4703,184,40,'@ext:https://www.virtuallatinos.com','Explore Virtual Latinos'],[118,5898,124,40,'media','Watch more'],[78,6347,204,40,'diag','Take Business Diagnostic'],[18,2752,280,450,VT,'Play video: Managing people'],[304,2752,56,450,VT,'Play video: The Latino Community'],[24,5184,312,250,VT,'Play video: CEO Minute'],[24,5608,312,250,VT,'Play video: Voices and Legacy']]},
+ about:{H:4232,f:3204,h:[]},
+ diag:{H:1940,f:912,h:[[20,832,150,40,'home','Back home'],[190,832,150,40,'d1','Start diagnostic']]},
+ d1:{H:2291,f:1263,qy:[252,586,903],ny:1183,h:[]},d2:{H:2308,f:1280,qy:[252,586,920],ny:1200,h:[]},d3:{H:2308,f:1280,qy:[252,586,920],ny:1200,h:[]},d4:{H:2308,f:1280,qy:[252,586,920],ny:1200,h:[]},d5:{H:2291,f:1263,qy:[235,569,903],ny:1183,h:[]},
+ r1:{H:1822,f:794,st:445,h:[[20,714,150,40,'home','Back home'],[190,714,150,40,'contact','Contact me']]},
+ r2:{H:1784,f:756,st:445,h:[[20,676,150,40,'home','Back home'],[190,676,150,40,'contact','Contact me']]},
+ r3:{H:1895,f:867,st:430,h:[[20,716,150,40,'home','Back home'],[190,716,150,40,'contact','Contact me']]},
+ media:{H:4094,f:3066,h:[[16,256,166,40,'@toast:The press kit downloads here on the live site','Download press kit'],[198,256,123,40,'@scroll:1040','Latest news'],[107,2585,146,40,'@toast:All articles open here on the live site','View all articles'],[16,2956,121,40,'contact','Contact me']]},
+ contact:{H:2422,f:1394,h:[]},
+ thanks:{H:1386,f:443,h:[[120,352,120,40,'home','Back home']]}};
+const MFIELDS=[['name','Your Name*',16,580,310,24],['email','Work Email*',16,639,310,24],['company','Company Name',16,705,310,24],['role','Role',16,764,310,24],['building','What are you building right now?',16,966,328,46,1],['help','What would you like help with?',16,1082,328,76,1]];
+const MFLT=[['all','All',15,1075,68,42],['press','Press',89,1075,85,42],['int','Interviews',180,1075,115,42],['blog','Blog',15,1123,79,42]];
+const MCARDS=[[16,1194,'press'],[16,1661,'int'],[16,2128,'pod']];
+let JN_DEV='d',JN_MENU=false,BW=1440;
+const JS_={ans:Array(15).fill(0),score:null,form:{name:'',email:'',company:'',role:'',building:'',help:''},chip:-1,filter:'all',err:{},msg:''};
+const FIELDS=[['name','Your Name*',633,380,314,26],['email','Work Email*',976,380,314,26],['company','Company Name',633,446,314,26],['role','Role',976,446,314,26],['building','What are you building right now?',633,640,657,42,1],['help','What would you like help with?',633,756,657,72,1]];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function box(x,y,w,h,H){return `left:${pc(x,BW)};top:${pc(y,H)};width:${pc(w,BW)};height:${pc(h,H)}`}
+function drawSite(scroll){
+ const P=PR[K],M=JN_DEV=='m',c=P.sc[cur],m=M?MSC[cur]:c,H=m.H,dir=M?'jnm/':'jn/';BW=M?360:1440;
+ const vpOld=stage.querySelector('.vp'),y=vpOld&&!scroll?vpOld.scrollTop:0;
+ let x='';
+ if(c.q!=null){for(let r=0;r<3;r++){const qi=c.q+r;for(let v=0;v<5;v++){const on=JS_.ans[qi]==v+1,b=M?[100,m.qy[r]+v*50,160,40]:[OX[v],OY[r],160,30];x+=`<button type="button" class="opt${on?' on':''}" data-act="ans" data-q="${qi}" data-v="${v+1}" aria-pressed="${on}" aria-label="Statement ${qi+1}: ${OPTS[v]}" style="${box(...b,H)}">${OPTS[v]}</button>`}}
+  const nb=M?[[40,m.ny,130,40],[190,m.ny,130,40]]:[[580,581,120,55],[740,581,120,55]];
+  x+=`<button class="hs" type="button" data-act="prev" aria-label="Back" style="${box(...nb[0],H)}"></button><button class="hs" type="button" data-act="next" aria-label="Next" style="${box(...nb[1],H)}"></button>`;
+  if(JS_.msg)x+=`<p class="jmsg" role="alert" style="top:${pc(M?m.ny-34:652,H)}${M?';padding:0 6%':''}">${JS_.msg}</p>`}
+ if(c.d!=null){x+=M?`<div class="score" style="right:${pc(184,360)};top:${pc(m.st,H)};font-size:calc(var(--u)*56)">${JS_.score??c.d}</div>`:`<div class="score" style="right:${pc(712,1440)};top:${pc(418,H)}">${JS_.score??c.d}</div>`}
+ if(cur=='contact'){const F=M?MFIELDS:FIELDS;x+=F.map(f=>{const st=box(f[2],f[3],f[4],f[5],H),v=esc(JS_.form[f[0]]);return (f[6]?`<textarea class="jf" id="jf-${f[0]}" data-f="${f[0]}" placeholder="${f[1]}" aria-label="${f[1]}" style="${st}">${v}</textarea>`:`<input class="jf" id="jf-${f[0]}" data-f="${f[0]}" type="${f[0]=='email'?'email':'text'}" placeholder="${f[1]}" aria-label="${f[1]}" value="${v}" style="${st}">`)+(JS_.err[f[0]]?`<span class="jerr" style="left:${pc(f[2],BW)};top:${pc(f[3]+f[5]+6,H)}">${JS_.err[f[0]]}</span>`:'')}).join('');
+  x+=CHIPS.map((t,i)=>`<button type="button" class="chip${JS_.chip==i?' on':''}" data-act="chip" data-i="${i}" aria-pressed="${JS_.chip==i}" aria-label="${t} employees" style="${M?box(16+i*86,899,70,30,H):box(635+i*105,567,75,30,H)}">${t}</button>`).join('');
+  x+=`<button class="hs" type="button" data-act="send" aria-label="Send message" style="${M?box(111,1201,138,40,H):box(635,869,154,55,H)}"></button>`}
+ if(cur=='media'){x+=(M?MFLT:FLT).map(f=>`<button type="button" class="flt ${JS_.filter==f[0]?'on':'off'}" data-act="flt" data-k="${f[0]}" aria-pressed="${JS_.filter==f[0]}" style="${box(f[2],f[3],f[4],f[5],H)}">${f[1]}</button>`).join('');
+  x+=(M?MCARDS:CARDS).map(cd=>JS_.filter!='all'&&cd[2]!=JS_.filter?`<div class="veil" style="${M?box(cd[0],cd[1],328,440,H):box(cd[0],cd[1],382,460,H)}"></div>`:'').join('')}
+ if(cur=='home'){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,hb=M?[0,100,360,440]:[0,100,1440,540],lw=M?200:456,lh=lw*792.73/1887.93;
+  x+=`<div class="jhero" style="${box(...hb,H)}"><video src="${dir}hero.mp4" poster="${dir}hero-poster.webp" muted loop playsinline ${rm?'':'autoplay'} preload="auto" aria-label="Jaime Nacach opener video"></video><img class="jbl" src="jn/beyond.svg" alt="beyond limits" style="width:${pc(lw,hb[2])};bottom:${pc(40,hb[3])}"></div>`}
+ const spots=[...m.h,...(M?MFT:FT).map(f=>[f[0],f[1]+m.f,f[2],f[3],f[4],f[5]])].map(h=>btn(h,BW,H)).join('');
+ const page=`<div class="vp site${M?' m':''}" id="pt-view"><div class="hdr" style="background-image:url(${dir}${cur}.webp)">${(M?MHDR:HDR).map(h=>btn(h,BW,100)).join('')}</div><div class="pg" style="aspect-ratio:${BW}/${H}"><img src="${dir}${cur}.webp" alt="Jaime Nacach website, ${M?'mobile':'desktop'}: ${P.list.find(l=>P.sc[l[1]].s==c.s)?.[0]} page">${spots}${x}</div></div>`;
+ const menu=M&&JN_MENU?`<div class="jmenu" role="dialog" aria-label="Site menu"><div class="pg"><img src="jnm/menu.webp" alt="Jaime Nacach site menu">${MMENU.map(h=>btn(h,360,758)).join('')}</div></div>`:'';
+ stage.classList.toggle('jmob',M);
+ stage.innerHTML=M?`<div class="phone jm" style="position:relative">${page}${menu}<div class="toast" id="jn-toast" role="status"></div></div>`:`<div class="brw" style="position:relative"><div class="bar"><i></i><i></i><i></i><span class="url">${c.u}</span></div>${page}<div class="toast" id="jn-toast" role="status"></div></div>`;
+ const vp=stage.querySelector('.vp');vp.style.scrollBehavior='auto';vp.scrollTop=y;vp.style.scrollBehavior='';
+ vp.addEventListener('scroll',()=>vp.classList.toggle('scrolled',vp.scrollTop>4),{passive:true});vp.classList.toggle('scrolled',y>4);
+ vp.classList.toggle('show',hints);stage.querySelector('.jmenu')?.classList.toggle('show',hints);
+ st.innerHTML=P.list.map(l=>`<li class="${P.sc[l[1]].s==c.s?'on':''}"><button type="button" data-go="${l[1]}">${l[0]}</button></li>`).join('');
+ stage.querySelectorAll('.jf').forEach(i=>i.addEventListener('input',()=>{JS_.form[i.dataset.f]=i.value;if(JS_.err[i.dataset.f]){delete JS_.err[i.dataset.f]}}));
+ if(JN_MENU)stage.querySelector('.jmenu .hs')?.focus();
+}
+function toast(m){const t=stage.querySelector('#jn-toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+function act(a){
+ const c=PR[K].sc[cur];
+ if(a.dataset.act=='ans'){JS_.ans[+a.dataset.q]=+a.dataset.v;JS_.msg='';const y=stage.querySelector('.vp').scrollTop;drawSite();stage.querySelector('.vp').scrollTop=y;stage.querySelector(`[data-q="${a.dataset.q}"][data-v="${a.dataset.v}"]`)?.focus();return}
+ if(a.dataset.act=='prev'){JS_.msg='';return go(cur=='d1'?'diag':'d'+(+cur[1]-1))}
+ if(a.dataset.act=='next'){const miss=[0,1,2].filter(r=>!JS_.ans[c.q+r]);if(miss.length){{const n=miss.map(r=>c.q+r+1);JS_.msg=n.length==1?`Choose an answer for statement ${n[0]} to continue.`:`Choose an answer for statements ${n.slice(0,-1).join(', ')} and ${n.at(-1)} to continue.`};return drawSite()}JS_.msg='';if(cur!='d5')return go('d'+(+cur[1]+1));const sum=JS_.ans.reduce((a,b)=>a+b,0);JS_.score=Math.round(sum/75*100);return go(JS_.score<50?'r1':JS_.score<75?'r2':'r3')}
+ if(a.dataset.act=='chip'){JS_.chip=JS_.chip==+a.dataset.i?-1:+a.dataset.i;return drawSite()}
+ if(a.dataset.act=='flt'){JS_.filter=a.dataset.k;return drawSite()}
+ if(a.dataset.act=='send'){JS_.err={};if(!JS_.form.name.trim())JS_.err.name='Please enter your name';if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(JS_.form.email.trim()))JS_.err.email='Please enter a valid work email';if(Object.keys(JS_.err).length){drawSite();stage.querySelector(`#jf-${Object.keys(JS_.err)[0]}`)?.focus();return}JS_.form={name:'',email:'',company:'',role:'',building:'',help:''};JS_.chip=-1;return go('thanks')}
+}
+function draw(scroll){
+ if(PR[K].kind=='site')return drawSite(scroll);
+ const P=PR[K],c=P.sc[cur],W=P.W,o=P.pop;
+ const q=typeof pop=='string'?P.pops[pop]:null;
+ const pw=(q&&q.w/W*100||0).toFixed(2);
+ const popup=q?(q.side?`<div class="dim side${q.side=='r'?' r':''}"><div style="width:${pw}%"><img src="${P.dir+q.img}.webp" alt="Menu">${q.b.map(h=>btn(h,q.w,q.h)).join('')}</div><button class="hs" type="button" data-go="@ok" aria-label="Close menu" style="${q.side=='r'?'left:0':'left:'+pw+'%'};top:0;width:${(100-pw).toFixed(2)}%;height:100%"></button></div>`:`<div class="dim"><div style="width:${(q.w/W*100).toFixed(2)}%"><img src="${P.dir+q.img}.webp" alt="Message">${q.b.map(h=>btn(h,q.w,q.h)).join('')}</div></div>`):pop?`<div class="dim"><div style="max-width:${P.kind=='web'?'460px':'100%'}"><img src="${P.dir+o.img}.webp" alt="${o.alt}">${btn([...o.ok,'@ok','OK'],o.w,o.h)}</div></div>`:'';
+ const spots=pop?'':c.h.map(h=>btn(h,W,c.H)).join('');
+ const label=P.kind=='web'?P.list.find(l=>P.sc[l[1]].s==c.s)?.[0]:P.list[c.s];
+ const pic=`<img src="${P.dir+cur}.webp" alt="${P.title.split(' ·')[0]} screen: ${label}">`;
+ if(P.kind=='phone'){const sy=!scroll&&stage.querySelector('.scr')?stage.querySelector('.scr').scrollTop:0;stage.innerHTML=`<div class="phone" id="pt-view" style="aspect-ratio:${W}/${P.VH||812}"><div class="scr"><div class="pg" style="aspect-ratio:${W}/${c.H}">${pic}${spots}</div></div>${popup}<div class="toast" id="jn-toast" role="status"></div></div>`;stage.querySelector('.scr').scrollTop=sy}
+ else{
+  const vp=stage.querySelector('.vp'),y=vp&&!scroll?vp.scrollTop:0;
+  stage.innerHTML=`<div class="brw"><div class="bar"><i></i><i></i><i></i><span class="url">${c.u}</span></div><div class="vp" id="pt-view"><div class="pg" style="aspect-ratio:${W}/${c.H}">${pic}${spots}</div></div>${popup?`<div class="dim" style="position:absolute;inset:38px 0 0">${popup.slice(17)}`:''}<div class="toast" id="jn-toast" role="status"></div></div>`;
+  stage.querySelector('.brw').style.position='relative';
+  stage.querySelector('.vp').scrollTop=y;
+ }
+ stage.querySelector('#pt-view').classList.toggle('show',hints);
+ if(P.kind=='phone'&&!scroll){}
+ st.innerHTML=P.kind=='web'?P.list.map((l,i)=>`<li class="${P.sc[l[1]].s==c.s?'on':''}"><button type="button" data-go="${l[1]}">${l[0]}</button></li>`).join(''):P.list.map((t,i)=>`<li class="${i<c.s?'done':i==c.s?'on':''}">${t}</li>`).join('');
+ clearTimeout(timer); if(c.auto) timer=setTimeout(()=>go(c.auto),c.t||1800);
+ c.h.forEach(h=>{if(P.sc[h[4]]) new Image().src=P.dir+h[4]+'.webp'});
+}
+function go(t){
+ const P=PR[K];
+ if(t=='@back'){cur=hist.pop()||'home';pop=false;return draw(1)}
+ if(t=='@home'){t=ordered?'pedido':'home'}
+ if(t=='@lang'){t=cur=='ehome'?'home':'ehome'}
+ if(t=='@popup'){pop=true;return draw()}
+ if(t.startsWith('@pop:')){pop=t.slice(5);return draw()}
+ if(t=='@menu'){JN_MENU=true;return draw()}
+ if(t=='@close'){JN_MENU=false;draw();return stage.querySelector('[data-go="@menu"]')?.focus()}
+ if(t.startsWith('@toast:'))return toast(t.slice(7));
+ if(t.startsWith('@ext:')){window.open(t.slice(5),'_blank','noopener');return}
+ if(t.startsWith('@scroll:')){const v=stage.querySelector('.vp'),pg=v.querySelector('.pg');v.scrollTop=(+t.slice(8))/(JN_DEV=='m'?MSC[cur]:P.sc[cur]).H*pg.offsetHeight-v.clientWidth*100/BW;return}
+ if(t=='@acct'){t=BBIN?'account':'login'}
+ if(t=='@out'){BBIN=false;hist=[];cur='home';return draw(1)}
+ if(K=='bbm'&&t=='home'&&BBIN)t='home1';
+ if(t=='home1')BBIN=true;
+ if(t=='@ok'){const w=pop===true;pop=false;if(w&&P.pop.to){ordered=true;hist=[];cur=P.pop.to;return draw(1)}return draw()}
+ if(t==cur&&P.kind=='phone'){if(pop){pop=false;draw()}return} hist.push(cur);cur=t;pop=false;JN_MENU=false;draw(1);
+}
+function load(k){K=k;const P=PR[k];document.getElementById('pt-title').textContent=P.title;document.getElementById('pt-desc').textContent=P.desc;wrap.classList.toggle('web',P.kind=='web'||P.kind=='site');stage.classList.remove('jmob');BBIN=false;restart()}
+function open(k){if(k=='jn'){setDevs('jn','d');setDev(innerWidth<760?'m':'d',1);load('jn')}else if((k=='img'||k=='vla'||k=='leo')&&innerWidth<760){setDev(k+'m')}else{setDevs(GRP[k]?k:null,k);load(k)}dlg.showModal()}
+function restart(){cur=PR[K].start;hist=[];ordered=false;pop=false;if(K=='jn'){JN_MENU=false;JS_.ans.fill(0);JS_.score=null;JS_.msg='';JS_.err={};JS_.filter='all'}draw(1)}
+function reveal(){const v=stage.querySelector('#pt-view');if(!v||hints)return;v.classList.add('show');setTimeout(()=>v.classList.toggle('show',hints),700)}
+stage.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a)return act(a);const b=e.target.closest('[data-go]');if(b)return go(b.dataset.go);if(e.target.closest('input,textarea'))return;reveal()});
+const devs=document.getElementById('pt-devs');
+const GRP={jn:[['d','Desktop'],['m','Mobile']],bb:[['bb','App'],['bbd','Desktop'],['bbm','Mobile']],img:[['img','Desktop'],['imgm','Mobile']],vla:[['vla','Desktop'],['vlam','Mobile']],leo:[['leo','Desktop'],['leom','Mobile']]};
+function setDevs(g,on){devs.hidden=!g;if(!g)return;devs.innerHTML=GRP[g].map(([k,t])=>`<button type="button" data-dev="${k}" aria-pressed="${k==on}">${t}</button>`).join('')}
+function setDev(d,quiet){if(PR[d]){setDevs(Object.keys(GRP).find(g=>GRP[g].some(x=>x[0]==d)),d);return load(d)}JN_DEV=d;JN_MENU=false;devs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dev==d));if(!quiet)draw(1)}
+devs.addEventListener('click',e=>{const b=e.target.closest('[data-dev]');if(b&&b.getAttribute('aria-pressed')!='true')setDev(b.dataset.dev)});
+st.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+document.getElementById('pt-restart').addEventListener('click',restart);
+hb.addEventListener('click',()=>{hints=!hints;hb.setAttribute('aria-pressed',hints);stage.querySelectorAll('#pt-view,.jmenu').forEach(v=>v.classList.toggle('show',hints))});
+document.getElementById('pt-close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('close',()=>clearTimeout(timer));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.cv video').forEach(v=>{if(rm){v.preload='metadata';return}if(!('IntersectionObserver' in window)){v.play().catch(()=>{});return}new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.25}).observe(v)})}
+document.querySelectorAll('[data-proto]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.proto)));
+
+/*hero*/{const H=[['vla','Virtual Latinos Academy','academy.virtuallatinos.com'],['jn','Jaime Nacach','jaimenacach.com'],['w4u','Wash4u®','wash4u · dashboard'],['bb','BlackBox™','blackbox.app','bbd'],['img','Imagica.pet','imagica.pet']];
+const hero=document.getElementById('hero'),dd=document.getElementById('dv-d'),dm=document.getElementById('dv-m'),dots=document.getElementById('dv-dots'),go=document.getElementById('dv-go'),url=document.getElementById('dv-url'),dev=hero.querySelector('.hv-dev');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,T=5000;
+dd.innerHTML=H.map((h,i)=>`<img src="hero/${h[0]}-d.webp" alt="${h[1]} on desktop"${i?' loading="lazy"':''}>`).join('');
+dm.innerHTML=H.map((h,i)=>`<img src="hero/${h[0]}-m.webp" alt="${h[1]} on mobile"${i?' loading="lazy"':''}>`).join('');
+dots.innerHTML=H.map((h,i)=>`<button type="button" aria-label="Show ${h[1]}"></button>`).join('');
+let cur=0,tm=null,paused=false;
+const show=i=>{cur=(i+H.length)%H.length;[dd,dm].forEach(c=>c.querySelectorAll('img').forEach((im,j)=>im.classList.toggle('on',j==cur)));dots.querySelectorAll('button').forEach((b,j)=>{b.classList.remove('on');b.setAttribute('aria-pressed',j==cur);if(j==cur){void b.offsetWidth;b.classList.add('on')}});url.textContent=H[cur][2];go.innerHTML=`<span>${H[cur][1]}<small>Try the prototype</small></span><b aria-hidden="true">→</b>`;go.dataset.k=H[cur][0];sched()};
+const sched=()=>{clearTimeout(tm);if(!rm&&!paused)tm=setTimeout(()=>show(cur+1),T)};
+dev.style.setProperty('--dvt',T+'ms');
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...dots.children].indexOf(b))});
+const op=()=>{const h=H[cur];open(h[0]);if(h[3])setDev(h[3])};go.addEventListener('click',op);
+hero.querySelector('.dv-stage').addEventListener('click',op);hero.querySelector('.dv-stage').style.cursor='pointer';
+dev.addEventListener('mouseenter',()=>{paused=true;dev.classList.add('paused');clearTimeout(tm)});dev.addEventListener('mouseleave',()=>{paused=false;dev.classList.remove('paused');show(cur)});
+show(0);
+
+}
+/*rvfx*/const RVin=e=>{e.classList.add('in');const done=()=>{e.style.transitionDelay='';e.classList.remove('rv','in')};e.addEventListener('transitionend',done,{once:true});setTimeout(done,1400)};
+/*filters*/{const bar=document.querySelector('.flt-bar'),cs=[...document.querySelectorAll('#cards .card')];
+bar.querySelectorAll('button').forEach(b=>{const k=b.dataset.flt;b.querySelector('span').textContent=k=='all'?cs.length:cs.filter(c=>c.dataset.f.split(' ').includes(k)).length});
+bar.addEventListener('click',e=>{const b=e.target.closest('[data-flt]');if(!b)return;const k=b.dataset.flt;bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));cs.forEach(c=>{const on=k=='all'||c.dataset.f.split(' ').includes(k);c.classList.toggle('hide',!on);if(on&&!matchMedia('(prefers-reduced-motion: reduce)').matches){c.classList.add('rv');c.classList.remove('in');requestAnimationFrame(()=>requestAnimationFrame(()=>RVin(c)))}})})}
+/*reveal*/{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('section.blk>.wrap>h2,section.blk>.wrap>.kicker,.steps>div,.stats .wrap>div,.about .cols>div').forEach(e=>e.classList.add('rv'));
+document.querySelectorAll('.steps>div').forEach((d,i)=>d.style.transitionDelay=(i*80)+'ms');
+if(rm||!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))}else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){RVin(en.target);io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.rv').forEach(e=>io.observe(e))}}
+/*count*/{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.stats b').forEach(b=>{const m=b.textContent.match(/^(\d+)(.*)$/);if(!m||rm)return;const n=+m[1],suf=m[2];b.dataset.n=n;b.style.fontVariantNumeric='tabular-nums';b.textContent='0'+suf;
+const run=()=>{const t0=performance.now(),d=1400;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){run();io.disconnect()}}),{threshold:.4});io.observe(b)}else b.textContent=n+suf})}
+
+
+
+const SW={pink:['#fef4f6','#ffd9e2','#ffb6c8','#ff8bad','#f95d92','#f11a7b','#d1005e','#a3004a','#6c0033','#44011d'],plum:['#fef3fa','#e4cedb','#c59fb7','#a36d91','#803d6c','#60064c','#520140','#420133','#330027','#25001c'],purple:['#fff2fd','#eed1ea','#daa7d4','#c379bb','#aa49a2','#93008c','#7c0176','#660261','#51014d','#3d003a'],orange:['#fef5ed','#fee7d4','#fed5b3','#ffc08b','#ffab5d','#ff9516','#ca6e00','#945302','#623502','#351a00'],yellow:['#fdf6e7','#fbefd4','#fce6b3','#fddb8d','#fed05f','#ffc500','#c4980b','#8e6c02','#5b4401','#2c2000'],neutral:['#fdf8ff','#f8f1fa','#e9e2eb','#d5ced7','#aca5ad','#817b83','#5e5760','#48434a','#332e35','#202020'],red:['#fef4f2','#fcd4cd','#f2aca1','#e48072','#d45042','#c30000','#a20302','#820201','#630201','#470000'],green:['#eefbf0','#d2e9d4','#abd4b0','#7fbd88','#50a661','#00913a','#03752e','#015b22','#014216','#012a0c']};
+const ST=[50,100,200,300,400,500,600,700,800,900],swEl=document.getElementById('swatches'),cpy=document.getElementById('cpy');
+swEl.innerHTML=`<div class="row hd"><span></span>${ST.map(n=>`<span>${n}</span>`).join('')}</div>`+Object.entries(SW).map(([k,v])=>`<div class="row"><span>${k}</span>${v.map((h,i)=>`<button type="button" style="background:${h};${i>4?'--t:#fff;color:transparent':''}" data-hex="${h}" data-n="${k}/${ST[i]}" aria-label="${k} ${ST[i]}, ${h}. Copy">${''}</button>`).join('')}</div>`).join('');
+swEl.querySelectorAll('button').forEach((b,i)=>{b.textContent=b.dataset.hex;b.style.color='transparent';b.addEventListener('mouseenter',()=>b.style.color=parseInt(b.dataset.n.split('/')[1])>=500?'#fff':'#202020');b.addEventListener('mouseleave',()=>b.style.color='transparent')});
+swEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=`${b.dataset.n} · ${b.dataset.hex}`;navigator.clipboard?.writeText(b.dataset.hex).then(()=>cpy.textContent=`Copied ${t}`,()=>cpy.textContent=t)??(cpy.textContent=t)});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('m-client').classList.toggle('off',m!='client');document.getElementById('m-va').classList.toggle('off',m!='va')}));
+}
+</script>
+</body>
+</html>
