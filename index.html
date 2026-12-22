@@ -95,7 +95,7 @@ nav .cta:hover{color:#1F2430;background:#E5E7EB}
 <div class="wrap">
 <div>
 <p class="role">Senior UX/UI Designer · Mexico City · Open to remote work</p>
-<h1>Web products designed with users, built faster with AI.</h1>
+<h1>Designer’s eye. User’s mind. Products people enjoy using.</h1>
 <p class="lead">I lead UX/UI from the first research session to the final handoff, pairing a user-centered process with AI tools like Claude and Figma AI. The result: clear experiences, consistent design systems and faster delivery.</p>
 <div class="btns"><a class="btn y" href="#work">Explore my work</a><a class="btn o" href="#contact">Let's talk</a></div>
 </div>
@@ -115,7 +115,7 @@ nav .cta:hover{color:#1F2430;background:#E5E7EB}
 </style>
 <section class="stats" aria-label="Highlights">
 <div class="wrap">
-<div><b>891</b><span>pages designed throughout my career</span></div>
+<div><b>897</b><span>pages designed throughout my career</span></div>
 <div><b>9</b><span>websites and apps completed</span></div>
 <div><b>7 yrs</b><span>designing UX/UI for the web</span></div>
 <div><b>15+ yrs</b><span>of visual and digital design</span></div>
@@ -206,6 +206,20 @@ h2{font-size:clamp(32px,3.8vw,46px)}
 .comp figcaption{font-size:14px;color:var(--mut);margin-top:12px}
 @media(max-width:860px){.ds .intro,.comp{grid-template-columns:minmax(0,1fr)}.dstats{grid-template-columns:repeat(2,minmax(0,1fr))}.ty div{grid-template-columns:minmax(0,1fr);gap:4px}.sw .row{grid-template-columns:46px repeat(10,minmax(0,1fr));gap:2px}.sw .row>span{font-size:12px}.sw .hd span{font-size:10px}.sw button{height:30px;border-radius:4px}.modes button{padding:0 14px}}
 </style>
+<style>
+.blk.prop27{background:var(--g);color:#fff}.prop27 h2,.prop27 h3,.prop27 figcaption{color:#fff}.prop27 p{color:#D1D5DB}
+
+.prop27 h3{font-size:24px;margin:48px 0 8px}.prop27 p{max-width:44em}
+.vp-2,.vp-d{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}.vp-d{grid-template-columns:minmax(0,4fr) minmax(0,1fr)}
+.prop27 figure{margin:0}.prop27 figcaption{font-weight:700;margin-bottom:8px}
+.vp-f{aspect-ratio:1440/856;overflow-y:auto;border-radius:12px;box-shadow:0 12px 30px rgba(20,10,30,.16);background:#fff}
+.vp-f img{display:block;width:100%;height:auto}
+.vp-d .vp-f{aspect-ratio:auto;height:520px}
+@media(max-width:700px){.vp-2{grid-template-columns:minmax(0,1fr)}.vp-d{grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:10px}.vp-d .vp-f{height:360px}}
+</style>
+<section class="blk prop27" id="proposal"><div class="wrap">
+<h2>Virtual Latinos 2027: design proposal</h2>
+<p>The next step for the brand: a new design system and look and feel. Concept work, not launched.</p><h3>Client home</h3><div class="vp-2"><figure><figcaption>Live, 2025</figcaption><div class="vp-f" tabindex="0"><img src="vlp/clientlive.webp" alt="Client home, live version" loading="lazy"></div></figure><figure><figcaption>Proposed (scroll to explore)</figcaption><div class="vp-f " tabindex="0"><img src="vlp/client.webp" alt="Client home, proposed design" loading="lazy"></div></figure></div><h3>VA home</h3><div class="vp-2"><figure><figcaption>Live, 2025</figcaption><div class="vp-f" tabindex="0"><img src="vlp/valive.webp" alt="VA home, live version" loading="lazy"></div></figure><figure><figcaption>Proposed (scroll to explore)</figcaption><div class="vp-f " tabindex="0"><img src="vlp/va.webp" alt="VA home, proposed design" loading="lazy"></div></figure></div><h3>Find Talent: Legal</h3><p>Legal virtual assistants for law firms.</p><div class="vp-d"><div class="vp-f " tabindex="0"><img src="vlp/legal.webp" alt="Find Talent: Legal page, desktop" loading="lazy"></div><div class="vp-f m" tabindex="0"><img src="vlp/legalm.webp" alt="Find Talent: Legal page, mobile" loading="lazy"></div></div><h3>VL Specialized: new tier concept</h3><p>A landing page for senior, highly specialized talent.</p><div class="vp-d"><div class="vp-f " tabindex="0"><img src="vlp/sp.webp" alt="VL Specialized: new tier concept page, desktop" loading="lazy"></div><div class="vp-f m" tabindex="0"><img src="vlp/spm.webp" alt="VL Specialized: new tier concept page, mobile" loading="lazy"></div></div></div></section>
 <section class="blk ds" id="design-system">
 <div class="wrap">
 <p class="kicker">Case study · Design systems + AI · October 2026</p>
@@ -340,14 +354,7 @@ div.cvw{cursor:default}
 .soon li b{display:block}
 .soon li span{font-size:15px;color:var(--mut)}
 </style>
-<section class="soon">
-<div class="wrap">
-<h2>On the way</h2>
-<ul>
-<li><b>Virtual Latinos 2027</b><span>Client and VA sites rebuilt on the new design system</span></li>
-</ul>
-</div>
-</section>
+
 
 <style>
 .about .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px}
@@ -930,15 +937,10 @@ bar.addEventListener('click',e=>{const b=e.target.closest('[data-flt]');if(!b)re
 document.querySelectorAll('section.blk>.wrap>h2,section.blk>.wrap>.kicker,.steps>div,.stats .wrap>div,.about .cols>div').forEach(e=>e.classList.add('rv'));
 document.querySelectorAll('.steps>div').forEach((d,i)=>d.style.transitionDelay=(i*80)+'ms');
 if(rm||!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))}else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){RVin(en.target);io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.rv').forEach(e=>io.observe(e))}}
-/*count*/{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,band=document.querySelector('.stats'),items=[];
-document.querySelectorAll('.stats b').forEach(b=>{const m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;items.push({b,n:+m[1],suf:m[2]});b.style.fontVariantNumeric='tabular-nums'});
-const set=k=>items.forEach(it=>it.b.textContent=Math.round(it.n*k)+it.suf);
-let raf=0,ready=document.readyState=='complete';
-const run=()=>{cancelAnimationFrame(raf);const t0=performance.now(),d=1800;const f=t=>{const k=Math.min(1,(t-t0)/d);set(1-Math.pow(1-k,3));if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
-if(!rm&&items.length&&'IntersectionObserver' in window){set(0);let pend=null;
- const go=()=>{if(ready)run();else pend=true};
- addEventListener('load',()=>{ready=true;if(pend)setTimeout(run,400)});
- new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)go();else{cancelAnimationFrame(raf);set(0)}}),{threshold:.6}).observe(band)}}
+/*count*/{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.stats b').forEach(b=>{const m=b.textContent.match(/^(\d+)(.*)$/);if(!m||rm)return;const n=+m[1],suf=m[2];b.dataset.n=n;b.style.fontVariantNumeric='tabular-nums';b.textContent='0'+suf;
+const run=()=>{const t0=performance.now(),d=1400;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){run();io.disconnect()}}),{threshold:.4});io.observe(b)}else b.textContent=n+suf})}
 
 
 
